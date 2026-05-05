@@ -21,7 +21,7 @@ standards across repositories.
 1. [About](#about)
 2. [Key Features](#key-features)
 3. [Quick Start](#quick-start)
-4. [Architecture and File Structure](#architecture-and-file-structure)
+4. [Architecture](#architecture)
 5. [Configuration and Customization](#configuration-and-customization)
 6. [Contributing](#contributing)
 7. [License](#license)
@@ -35,6 +35,10 @@ secure, and aligned with engineering standards.
 
 It is designed for teams working on Python, data, ML, MLOps, and API projects that want
 repeatable AI-assisted development behavior across repositories.
+
+Domains covered: ML training/inference, EDA, notebooks, experiment tracking, data validation,
+data engineering, MLOps orchestration, FastAPI APIs, auth, security, observability,
+environments, and repository governance.
 
 ## Key Features
 
@@ -85,7 +89,7 @@ This installs:
 In target repositories, place standards in `./docs/STANDARDS.md` so Copilot can apply
 local engineering conventions in addition to MyBro rules.
 
-## Architecture and File Structure
+## Architecture
 
 MyBro uses a layered instruction model:
 
@@ -96,7 +100,20 @@ MyBro uses a layered instruction model:
 5. Path-specific instructions (`.github/instructions/*.instructions.md`)
 6. Prompt templates (`.github/prompts/*.prompt.md`)
 
-Tracked repository structure:
+Each component has a dedicated role in the governance lifecycle.
+
+| Component | Purpose | When to use | Expected output |
+|---|---|---|---|
+| `.github/copilot-instructions.md` | Defines global behavior, priorities, and safety baseline. | Every assistant interaction. | Consistent baseline behavior across tasks. |
+| `.github/instructions/` | Defines path-specific engineering rules with `applyTo`. | When a task targets matching files. | Domain-aligned generation and safer defaults. |
+| `.github/prompts/` | Provides reusable templates for recurring engineering requests. | During standard tasks (auth, tests, ETL, observability, review). | More complete and predictable user requests. |
+| `.github/golden-prompts/` | Defines non-regression scenarios and scoring criteria. | After changing instructions/prompts/governance. | Pass/Warn/Fail evidence for behavior drift. |
+| `scripts/bootstrap-copilot.sh` | Installs governance assets into a target repository. | During initial bootstrap. | Ready-to-use `.github/` governance structure. |
+| `scripts/validate-instruction-files.py` | Validates instruction/prompt contracts (frontmatter, sections, references). | In local checks and CI gates. | Explicit failure messages before merge. |
+| `.github/workflows/quality.yml` | Runs quality controls on `main` and `develop`. | On push and pull request. | CI status for markdown, spelling, contracts, and links. |
+| `.pre-commit-config.yaml` | Mirrors CI checks in local development. | Before opening a PR. | Early feedback and reduced CI surprises. |
+
+## Repository Structure
 
   MyBro/
   ├── .github/
@@ -152,12 +169,6 @@ Tracked repository structure:
   ├── uv.lock
   └── .gitignore
 
-Current inventory:
-
-- `15` instruction files (`*.instructions.md`, including template and repo-wide rules)
-- `8` prompt templates (`*.prompt.md`)
-- `4` golden scenarios (`*.scenario.md`)
-
 ## Configuration and Customization
 
 ### Language Configuration
@@ -167,51 +178,17 @@ Language behavior is defined in `.github/copilot-instructions.md`.
 | Setting | Default | Purpose |
 |---|---|---|
 | Interaction language | English | Language for user-facing assistant responses |
-| Development language | Python | Language convention for generated code and comments |
 
-### Branch Strategy and Quality Workflow
+### Quality Workflow
 
-| Branch | Workflow Trigger | Validation Scope |
-|---|---|---|
-| `main` | push + PR | markdownlint + cspell + instruction contract + lychee |
-| `develop` | push + PR | markdownlint + cspell + instruction contract + lychee |
+All branches (`main`, `develop`) enforce the same CI gates:
+markdownlint, spelling checks, instruction contracts, and link validation.
 
-Implementation details:
+Implementation:
 
 - Workflow file: `.github/workflows/quality.yml`
-- Instruction/prompt contract validator: `scripts/validate-instruction-files.py`
-- Local quality uses `.pre-commit-config.yaml` with aligned tools
-
-### Domain Coverage
-
-MyBro covers these domains through `.instructions.md` files:
-
-- ML training and inference
-- EDA and notebooks
-- Experiment tracking
-- Data validation and data engineering
-- MLOps orchestration
-- FastAPI APIs
-- Auth and security
-- Observability
-- Environment and settings management
-- Repository-wide structure and README governance
-
-### Authoring and Extension
-
-To add a new domain instruction:
-
-1. Copy `.github/instructions/TEMPLATE.instructions.md`
-2. Set a precise `applyTo` pattern
-3. Add actionable guidelines and one realistic example
-4. Reference `.github/copilot-instructions.md` from related prompt files
-
-For prompt templates in `.github/prompts/`, prefer:
-
-- clear objective
-- explicit constraints
-- measurable expected outputs
-- references using `#file:` tags
+- Local mirror: `.pre-commit-config.yaml`
+- Contract validator: `scripts/validate-instruction-files.py`
 
 ## Contributing
 
@@ -221,19 +198,26 @@ Use this workflow:
 
 1. Create a focused branch from `develop`.
 1. Update instructions/prompts/scenarios with clear intent.
-1. Run local validation:
+1. Run local validation: `uvx pre-commit run --all-files`
+1. Open a PR with rationale, conflict risks, and CI passing.
 
-    ```bash
-    uvx pre-commit run --all-files
-    ```
+See [CONTRIBUTING.md](CONTRIBUTING.md) for full details.
 
-1. Open a PR with:
+### Adding or Extending Instructions
 
-- rationale and expected behavior change
-- conflict risk notes (if any)
-- validation evidence (checks passing)
+To add a new domain instruction:
 
-For full contribution details, see [CONTRIBUTING.md](CONTRIBUTING.md).
+1. Copy `.github/instructions/TEMPLATE.instructions.md`
+2. Set a precise `applyTo` pattern
+3. Add actionable guidelines with one realistic example
+4. Reference `.github/copilot-instructions.md`
+
+For prompt templates in `.github/prompts/`:
+
+- State clear objective
+- Add explicit constraints
+- Include measurable expected outputs
+- Reference instructions with `#file:` tags
 
 ## 💬 Support
 
