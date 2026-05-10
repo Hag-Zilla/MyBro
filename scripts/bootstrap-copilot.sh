@@ -20,7 +20,18 @@
 set -euo pipefail
 
 MYBRO_REPO="https://github.com/Hag-Zilla/MyBro.git"
-MYBRO_BRANCH="main"
+
+# Resolve the latest release tag from the GitHub API; fall back to main.
+_latest_tag=$(curl -sSfL "https://api.github.com/repos/Hag-Zilla/MyBro/releases/latest" \
+  2>/dev/null | grep '"tag_name"' | cut -d'"' -f4)
+
+if [[ -n "${_latest_tag}" ]]; then
+  MYBRO_BRANCH="${_latest_tag}"
+  echo "Using latest release: ${MYBRO_BRANCH}"
+else
+  MYBRO_BRANCH="main"
+  echo "No release found — using branch: ${MYBRO_BRANCH}"
+fi
 
 # ── Checks ────────────────────────────────────────────────────────────────────
 

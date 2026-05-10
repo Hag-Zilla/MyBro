@@ -23,8 +23,9 @@ standards across repositories.
 3. [Quick Start](#quick-start)
 4. [Architecture](#architecture)
 5. [Configuration and Customization](#configuration-and-customization)
-6. [Contributing](#contributing)
-7. [License](#license)
+6. [Roadmap](#roadmap)
+7. [Contributing](#contributing)
+8. [License](#license)
 
 ## About
 
@@ -70,14 +71,20 @@ environments, and repository governance.
 1. Validate everything locally:
 
     ```bash
-    uvx pre-commit run --all-files
+    uv pre-commit run --all-files
     ```
 
 1. Use the bootstrap script in a target repository:
 
     ```bash
-    curl -sSL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh | bash
+    curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh \
+      -o /tmp/bootstrap-copilot.sh
+    bash /tmp/bootstrap-copilot.sh
+    rm /tmp/bootstrap-copilot.sh
     ```
+
+    The script resolves the latest published release automatically and falls back
+    to `main` if no release exists yet.
 
 This installs:
 
@@ -120,6 +127,7 @@ Each component has a dedicated role in the governance lifecycle.
   │   ├── copilot-instructions.md
   │   ├── .markdownlint.json
   │   ├── .cspell.json
+  │   ├── dependabot.yml
   │   ├── instructions/
   │   │   ├── TEMPLATE.instructions.md
   │   │   ├── project-structure.instructions.md
@@ -219,11 +227,26 @@ For prompt templates in `.github/prompts/`:
 - Include measurable expected outputs
 - Reference instructions with `#file:` tags
 
+## Roadmap
+
+Planned features for future releases:
+
+- **Custom agent modes** (`.github/agents/`):
+  Define named VS Code Copilot agents with dedicated instructions, tool restrictions, and
+  interaction modes (e.g., a `DataReviewer` agent or a `MLOpsDebugger` agent). These
+  complement the existing instruction files with persistent, selectable agent personas.
+- **Automated golden-prompt evaluation**: Script-driven scenario evaluation replacing
+  the current manual copy-paste workflow, compatible with CI.
+- **Update script for bootstrapped repositories**: A `check-updates.sh` that pulls the
+  latest instruction files from MyBro into an already-bootstrapped target repository.
+- **Expanded golden-prompt coverage**: Scenarios for data engineering, EDA, MLOps
+  pipelines, observability, and adversarial safety cases.
+
 ## 💬 Support
 
 ---
 
-> Maintained by [Hag-Zilla](https://github.com/Hag-Zilla)
+Maintained by [Hag-Zilla](https://github.com/Hag-Zilla)
 
 ## License
 
