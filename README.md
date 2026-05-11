@@ -24,10 +24,11 @@ standards across repositories.
 4. [Architecture](#architecture)
 5. [Repository Structure](#repository-structure)
 6. [Configuration and Customization](#configuration-and-customization)
-7. [Roadmap](#roadmap)
-8. [Contributing](#contributing)
-9. [Support](#-support)
-10. [License](#license)
+7. [Changelog](#changelog)
+8. [Roadmap](#roadmap)
+9. [Contributing](#contributing)
+10. [Support](#-support)
+11. [License](#license)
 
 ## About
 
@@ -88,15 +89,22 @@ environments, and repository governance.
     The script resolves the latest published release automatically and falls back
     to `main` if no release exists yet.
 
-This installs:
+1. After bootstrap, adapt the target repository before relying on Copilot output:
+
+- review `.github/copilot-instructions.md`
+- tailor `./docs/STANDARDS.md` to the target project
+- keep only the instruction and prompt files that match the target stack
+
+The bootstrap installs:
 
 - `.github/copilot-instructions.md`
 - `.github/instructions/`
 - `.github/prompts/`
 - `.github/golden-prompts/`
 
-In target repositories, place standards in `./docs/STANDARDS.md` so Copilot can apply
-local engineering conventions in addition to MyBro rules.
+  In target repositories, `./docs/STANDARDS.md` is the local source of truth for project
+  decisions. Keep architectural decisions there, and keep implementation guidance in
+  `.github/instructions/`.
 
 ## Architecture
 
@@ -176,13 +184,13 @@ MyBro/
 │       └── quality.yml
 ├── assets/
 │   └── logo.png
+├── CHANGELOG.md
 ├── docs/
 │   └── STANDARDS.md
 ├── scripts/
 │   ├── bootstrap-copilot.sh
 │   ├── check-links.sh
 │   └── validate-instruction-files.py
-├── AGENTS.md
 ├── CONTRIBUTING.md
 ├── README.md
 ├── LICENSE
@@ -213,6 +221,10 @@ Implementation:
 - Workflow file: `.github/workflows/quality.yml`
 - Local mirror: `.pre-commit-config.yaml`
 - Contract validator: `scripts/validate-instruction-files.py`
+
+## Changelog
+
+Release notes and notable governance changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 
