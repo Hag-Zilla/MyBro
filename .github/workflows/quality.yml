@@ -27,7 +27,7 @@ jobs:
           globs: "**/*.md"
 
       - name: Spelling check
-        uses: streetsidesoftware/cspell-action@e464ae97d348eb3beb0c5a6296dc4388ad4484d9  # v6
+        uses: streetsidesoftware/cspell-action@de2a73e963e7443969755b648a1008f77033c5b2  # v8.4.0
         with:
           config: .github/.cspell.json
           files: "**/*.md"
