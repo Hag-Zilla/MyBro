@@ -17,6 +17,7 @@
 #   .github/instructions/             — all path-specific instruction files
 #   .github/prompts/                  — all reusable prompt templates
 #   .github/golden-prompts/           — scenario references and scorecards
+#   docs/                             — repository standards and governance docs
 #
 # Requirements: git, bash 4+
 
@@ -67,7 +68,8 @@ git -C "${TMP_DIR}" sparse-checkout set \
   ".github/copilot-instructions.md" \
   ".github/instructions" \
   ".github/prompts" \
-  ".github/golden-prompts"
+  ".github/golden-prompts" \
+  "docs"
 
 # ── Copy into current repo ────────────────────────────────────────────────────
 
@@ -93,7 +95,7 @@ if [[ -f "${TMP_DIR}/.github/copilot-instructions.md" ]]; then
     "${TARGET_REPO}/.github/copilot-instructions.md"
 fi
 
-for dir in ".github/instructions" ".github/prompts" ".github/golden-prompts"; do
+for dir in ".github/instructions" ".github/prompts" ".github/golden-prompts" "docs"; do
   if [[ -d "${TMP_DIR}/${dir}" ]]; then
     while IFS= read -r -d '' src_file; do
       local_rel="${src_file#"${TMP_DIR}/"}"
@@ -105,5 +107,5 @@ done
 echo ""
 echo "Done. Review the added files, then commit:"
 echo ""
-echo "  git add .github/copilot-instructions.md .github/instructions .github/prompts .github/golden-prompts"
+echo "  git add .github/copilot-instructions.md .github/instructions .github/prompts .github/golden-prompts docs"
 echo "  git commit -m \"chore: add Copilot instructions from MyBro\""
