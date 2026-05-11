@@ -214,7 +214,7 @@ Use this workflow:
 
 1. Create a focused branch from `develop`.
 1. Update instructions/prompts/scenarios with clear intent.
-1. Run local validation: `uvx pre-commit run --all-files`
+1. Run local validation: `uv run pre-commit run --all-files`
 1. Open a PR with rationale, conflict risks, and CI passing.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for full details.
@@ -247,8 +247,6 @@ Planned features for future releases:
   the current manual copy-paste workflow, compatible with CI.
 - **Update script for bootstrapped repositories**: A `check-updates.sh` that pulls the
   latest instruction files from MyBro into an already-bootstrapped target repository.
-- **Expanded golden-prompt coverage**: Scenarios for data engineering, EDA, MLOps
-  pipelines, observability, and adversarial safety cases.
 
 ## 💬 Support
 

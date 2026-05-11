@@ -35,6 +35,12 @@ jobs:
       - name: Instruction contract checks
         run: python3 scripts/validate-instruction-files.py
 
+      - name: Python lint and format check
+        run: |
+          pip install ruff
+          ruff check scripts/
+          ruff format --check scripts/
+
       - name: Link check
         uses: lycheeverse/lychee-action@8646ba30535128ac92d33dfc9133794bfdd9b411  # v2
         with:

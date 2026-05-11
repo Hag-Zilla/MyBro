@@ -67,7 +67,7 @@ MyProject does X to solve Y for Z audience.
 ```bash
 git clone https://github.com/org/myproject.git
 cd myproject
-pip install -e ".[dev]"
-pre-commit install
+uv sync --group dev
+uv run pre-commit install
 ```
 ````
