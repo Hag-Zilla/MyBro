@@ -65,7 +65,9 @@
     "labelnames",
     "levelname",
     "classmethod",
-    "appuser"
+    "appuser",
+    "pipefail",
+    "Anson"
   ],
   "ignorePaths": [
     "LICENSE"
