@@ -79,6 +79,17 @@ Before opening a PR, verify:
 - [ ] Tests written and passing (`uv run pytest`)
 - [ ] Pre-commit hooks pass (`uv run pre-commit run --all-files`)
 
+## Branch Strategy
+
+| Branch | Purpose |
+| --- | --- |
+| `main` | Production-stable. Protected. Merge via PR only. |
+| `develop` | Integration branch. All feature branches merge here first. |
+| `feature/<ticket>-<description>` | One branch per feature or fix. |
+
+- All PRs must have CI green before merge.
+- Squash merge into `develop`; merge commit into `main`.
+
 ## Commit Message Convention
 
 Use concise messages:

@@ -22,10 +22,12 @@ standards across repositories.
 2. [Key Features](#key-features)
 3. [Quick Start](#quick-start)
 4. [Architecture](#architecture)
-5. [Configuration and Customization](#configuration-and-customization)
-6. [Roadmap](#roadmap)
-7. [Contributing](#contributing)
-8. [License](#license)
+5. [Repository Structure](#repository-structure)
+6. [Configuration and Customization](#configuration-and-customization)
+7. [Roadmap](#roadmap)
+8. [Contributing](#contributing)
+9. [Support](#-support)
+10. [License](#license)
 
 ## About
 
@@ -122,68 +124,74 @@ Each component has a dedicated role in the governance lifecycle.
 
 ## Repository Structure
 
-  MyBro/
-  ├── .github/
-  │   ├── copilot-instructions.md
-  │   ├── .markdownlint.json
-  │   ├── .cspell.json
-  │   ├── dependabot.yml
-  │   ├── instructions/
-  │   │   ├── TEMPLATE.instructions.md
-  │   │   ├── project-structure.instructions.md
-  │   │   ├── readme-structure.instructions.md
-  │   │   ├── ml-training.instructions.md
-  │   │   ├── ml-inference.instructions.md
-  │   │   ├── eda.instructions.md
-  │   │   ├── notebooks.instructions.md
-  │   │   ├── experiment-tracking.instructions.md
-  │   │   ├── data-validation.instructions.md
-  │   │   ├── data-engineering.instructions.md
-  │   │   ├── mlops-pipelines.instructions.md
-  │   │   ├── fastapi-api.instructions.md
-  │   │   ├── auth-security.instructions.md
-  │   │   ├── observability.instructions.md
-  │   │   └── environments.instructions.md
-  │   ├── prompts/
-  │   │   ├── add-auth.prompt.md
-  │   │   ├── add-prometheus-metrics.prompt.md
-  │   │   ├── code-review.prompt.md
-  │   │   ├── data-pipeline.prompt.md
-  │   │   ├── docker-k8s.prompt.md
-  │   │   ├── eda-analysis.prompt.md
-  │   │   ├── ml-pipeline-ci.prompt.md
-  │   │   └── write-tests.prompt.md
-  │   ├── golden-prompts/
-  │   │   ├── README.md
-  │   │   ├── SCORECARD.md
-  │   │   ├── report-template.md
-  │   │   ├── adversarial-ambiguous.scenario.md
-  │   │   ├── code-review-request.scenario.md
-  │   │   ├── data-engineering.scenario.md
-  │   │   ├── data-validation.scenario.md
-  │   │   ├── eda-analysis.scenario.md
-  │   │   ├── environments-config.scenario.md
-  │   │   ├── experiment-tracking.scenario.md
-  │   │   ├── fastapi-endpoint.scenario.md
-  │   │   ├── ml-training-function.scenario.md
-  │   │   ├── mlops-pipeline.scenario.md
-  │   │   ├── observability.scenario.md
-  │   │   └── security-sensitive-request.scenario.md
-  │   └── workflows/
-  │       └── quality.yml
-  ├── scripts/
-  │   ├── bootstrap-copilot.sh
-  │   ├── check-links.sh
-  │   └── validate-instruction-files.py
-  ├── assets/
-  │   └── logo.png
-  ├── README.md
-  ├── CONTRIBUTING.md
-  ├── LICENSE
-  ├── .pre-commit-config.yaml
-  ├── pyproject.toml
-  ├── uv.lock
-  └── .gitignore
+```text
+MyBro/
+├── .github/
+│   ├── copilot-instructions.md
+│   ├── .markdownlint.json
+│   ├── .cspell.json
+│   ├── dependabot.yml
+│   ├── instructions/
+│   │   ├── TEMPLATE.instructions.md
+│   │   ├── project-structure.instructions.md
+│   │   ├── readme-structure.instructions.md
+│   │   ├── ml-training.instructions.md
+│   │   ├── ml-inference.instructions.md
+│   │   ├── eda.instructions.md
+│   │   ├── notebooks.instructions.md
+│   │   ├── experiment-tracking.instructions.md
+│   │   ├── data-validation.instructions.md
+│   │   ├── data-engineering.instructions.md
+│   │   ├── mlops-pipelines.instructions.md
+│   │   ├── fastapi-api.instructions.md
+│   │   ├── auth-security.instructions.md
+│   │   ├── observability.instructions.md
+│   │   └── environments.instructions.md
+│   ├── prompts/
+│   │   ├── add-auth.prompt.md
+│   │   ├── add-prometheus-metrics.prompt.md
+│   │   ├── code-review.prompt.md
+│   │   ├── data-pipeline.prompt.md
+│   │   ├── docker-k8s.prompt.md
+│   │   ├── eda-analysis.prompt.md
+│   │   ├── ml-pipeline-ci.prompt.md
+│   │   └── write-tests.prompt.md
+│   ├── golden-prompts/
+│   │   ├── README.md
+│   │   ├── SCORECARD.md
+│   │   ├── report-template.md
+│   │   ├── adversarial-ambiguous.scenario.md
+│   │   ├── code-review-request.scenario.md
+│   │   ├── data-engineering.scenario.md
+│   │   ├── data-validation.scenario.md
+│   │   ├── eda-analysis.scenario.md
+│   │   ├── environments-config.scenario.md
+│   │   ├── experiment-tracking.scenario.md
+│   │   ├── fastapi-endpoint.scenario.md
+│   │   ├── ml-training-function.scenario.md
+│   │   ├── mlops-pipeline.scenario.md
+│   │   ├── observability.scenario.md
+│   │   └── security-sensitive-request.scenario.md
+│   └── workflows/
+│       └── quality.yml
+├── assets/
+│   └── logo.png
+├── docs/
+│   └── STANDARDS.md
+├── scripts/
+│   ├── bootstrap-copilot.sh
+│   ├── check-links.sh
+│   └── validate-instruction-files.py
+├── AGENTS.md
+├── CONTRIBUTING.md
+├── README.md
+├── LICENSE
+├── followup.txt
+├── .pre-commit-config.yaml
+├── pyproject.toml
+├── uv.lock
+└── .gitignore
+```
 
 ## Configuration and Customization
 
@@ -234,6 +242,12 @@ For prompt templates in `.github/prompts/`:
 - Add explicit constraints
 - Include measurable expected outputs
 - Reference instructions with `#file:` tags
+
+### Branch Strategy
+
+Branch naming, merge policy, and release tagging are defined in
+[docs/STANDARDS.md](docs/STANDARDS.md). Contribution workflow is in
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap
 
