@@ -56,7 +56,17 @@ environments, and repository governance.
 
 ## Quick Start
 
-1. In the target repository, download and run the bootstrap script:
+1. Ensure you are at the root of a git repository.
+
+    For a new repository:
+
+    ```bash
+    mkdir my-target-repo
+    cd my-target-repo
+    git init
+    ```
+
+2. Download and run the bootstrap script:
 
     ```bash
     curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh \
@@ -68,25 +78,31 @@ environments, and repository governance.
     The script resolves the latest published release automatically and falls back
     to `main` if no release exists yet.
 
-1. Review the installed governance assets:
+    If you are validating local, unreleased changes from this repository checkout,
+    do not use `curl`: it downloads the current GitHub version, not your local
+    working tree. Run the local script instead:
 
-- `.github/copilot-instructions.md`
-- `.github/instructions/`
-- `.github/prompts/`
-- `.github/golden-prompts/`
-- `docs/`
+    ```bash
+    bash /path/to/MyBro/scripts/bootstrap-copilot.sh
+    ```
 
-1. Adapt the target repository before relying on Copilot output:
+3. Verify installation:
+
+    ```bash
+    test -f .github/copilot-instructions.md
+    test -d .github/instructions
+    test -d .github/prompts
+    test -d .github/golden-prompts
+    test -f docs/STANDARDS.md
+    ```
+
+4. Adapt the target repository before relying on Copilot output:
 
 - review `.github/copilot-instructions.md`
 - tailor `docs/STANDARDS.md` to the target project
 - keep only the instruction and prompt files that match the target stack
 
-1. Validate the target repository configuration:
-
-    ```bash
-    uv run pre-commit run --all-files
-    ```
+If your target repository already uses pre-commit, run your usual checks after bootstrap.
 
 In target repositories, `docs/STANDARDS.md` is the local source of truth for project
 decisions. Keep architectural decisions there, and keep implementation guidance in
