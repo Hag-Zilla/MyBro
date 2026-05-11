@@ -4,6 +4,9 @@ This document records the **architectural decisions and project-level policies**
 apply to every repository using MyBro. It is the authoritative reference for humans
 and is automatically injected into Copilot context via `copilot-instructions.md`.
 
+> **Template** - Adapt every section to your project before committing.
+> Remove sections that do not apply. Document deviations explicitly.
+
 **Scope**: decisions and policies only. Code patterns and examples belong in
 `.github/instructions/*.instructions.md`.
 
@@ -12,13 +15,14 @@ and is automatically injected into Copilot context via `copilot-instructions.md`
 ## Table of Contents
 
 1. [Stack and Tooling](#stack-and-tooling)
-2. [Code Style Policy](#code-style-policy)
-3. [Testing Policy](#testing-policy)
-4. [Security Policy](#security-policy)
-5. [Data Engineering Policy](#data-engineering-policy)
-6. [API Design Policy](#api-design-policy)
-7. [Observability Policy](#observability-policy)
-8. [Branch and Release Strategy](#branch-and-release-strategy)
+2. [Target Architecture](#target-architecture)
+3. [Code Style Policy](#code-style-policy)
+4. [Testing Policy](#testing-policy)
+5. [Security Policy](#security-policy)
+6. [Data Engineering Policy](#data-engineering-policy)
+7. [API Design Policy](#api-design-policy)
+8. [Observability Policy](#observability-policy)
+9. [Branch and Release Strategy](#branch-and-release-strategy)
 
 ---
 
@@ -39,6 +43,25 @@ and is automatically injected into Copilot context via `copilot-instructions.md`
 | Pre-commit hooks | pre-commit |
 
 Deviations from this stack require an explicit decision record in this file.
+
+---
+
+## Target Architecture
+
+The default target architecture is a layered, modular service with clear boundaries.
+
+| Layer | Responsibility | Decision |
+| --- | --- | --- |
+| API | HTTP contract, validation, auth checks | FastAPI routers + Pydantic schemas |
+| Application | Orchestration and use-case flows | Stateless service classes |
+| Domain | Business rules and invariants | Pure Python logic, framework-agnostic |
+| Data | Persistence and migrations | SQLAlchemy ORM + Alembic |
+| Platform | Observability and config | Prometheus metrics + structured logging |
+
+- Dependency direction is inward only (API -> Application -> Domain).
+- Domain layer must not import framework, database, or network clients.
+- External integrations (DB, queues, APIs) are isolated behind adapters.
+- Cross-cutting concerns (auth, logging, tracing) are centralized and reusable.
 
 ---
 
