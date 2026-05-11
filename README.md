@@ -117,7 +117,7 @@ MyBro uses a layered instruction model:
 Each component has a dedicated role in the governance lifecycle.
 
 | Component | Purpose | When to use | Expected output |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `.github/copilot-instructions.md` | Defines global behavior, priorities, and safety baseline. | Every assistant interaction. | Consistent baseline behavior across tasks. |
 | `.github/instructions/` | Defines path-specific engineering rules with `applyTo`. | When a task targets matching files. | Domain-aligned generation and safer defaults. |
 | `.github/prompts/` | Provides reusable templates for recurring engineering requests. | During standard tasks (auth, tests, ETL, observability, review). | More complete and predictable user requests. |
@@ -205,7 +205,7 @@ MyBro/
 Language behavior is defined in `.github/copilot-instructions.md`.
 
 | Setting | Default | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | Interaction language | English | Language for user-facing assistant responses |
 
 ### Quality Workflow
