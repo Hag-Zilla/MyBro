@@ -3,7 +3,10 @@
 #
 # Run this script from the ROOT of a new local git repository:
 #
-#   curl -sSL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh | bash
+#   curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh \
+#     -o /tmp/bootstrap-copilot.sh
+#   bash /tmp/bootstrap-copilot.sh
+#   rm /tmp/bootstrap-copilot.sh
 #
 #   — or, if you have the script locally —
 #

@@ -1,5 +1,5 @@
 ---
-applyTo: "**"
+applyTo: "**/README.md"
 ---
 
 ## Purpose
@@ -17,12 +17,14 @@ pattern and minimum required information.
 4. **Key Features** — Bulleted list of the main capabilities (5–8 items max).
 5. **Quick Start** — Numbered steps: clone → environment setup → run.
    Include the minimum commands to get a working state.
-6. **Architecture & File Structure** — High-level diagram or tree view of the project
-   layout (reference `project-structure.instructions.md`).
-7. **Configuration & Customization** — How to adapt the project (env vars, config
+6. **Architecture** — Layer model or component interaction description. No file tree.
+7. **Repository Structure** — Tree view of the project layout
+   (reference `project-structure.instructions.md`).
+8. **Configuration & Customization** — How to adapt the project (env vars, config
    files, instruction files). Include language and branch strategy tables.
-8. **Contributing** — Link to `CONTRIBUTING.md`; one-sentence summary of the workflow.
-9. **License** — License name and link to `LICENSE`.
+9. **Roadmap** — Optional. Planned features not yet implemented; omit if empty.
+10. **Contributing** — Link to `CONTRIBUTING.md`; one-sentence summary of the workflow.
+11. **License** — License name and link to `LICENSE`.
 
 ## Guidelines
 

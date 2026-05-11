@@ -1,5 +1,5 @@
 ---
-applyTo: "**"
+applyTo: "src/**,tests/**,scripts/**,notebooks/**"
 ---
 
 ## Purpose
@@ -29,8 +29,10 @@ project-root/
 ├── assets/                     # Static files (images, logos)
 ├── .github/
 │   ├── copilot-instructions.md
+│   ├── dependabot.yml          # Automated dependency updates
 │   ├── instructions/           # Domain-specific instruction files
 │   ├── prompts/                # Reusable prompt templates
+│   ├── golden-prompts/         # Non-regression evaluation scenarios
 │   └── workflows/              # GitHub Actions CI/CD
 │       └── quality.yml         # Unified pipeline (main + develop branches)
 ├── README.md

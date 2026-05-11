@@ -71,7 +71,7 @@ environments, and repository governance.
 1. Validate everything locally:
 
     ```bash
-    uv pre-commit run --all-files
+    uv run pre-commit run --all-files
     ```
 
 1. Use the bootstrap script in a target repository:
@@ -157,9 +157,17 @@ Each component has a dedicated role in the governance lifecycle.
   │   │   ├── README.md
   │   │   ├── SCORECARD.md
   │   │   ├── report-template.md
+  │   │   ├── adversarial-ambiguous.scenario.md
   │   │   ├── code-review-request.scenario.md
+  │   │   ├── data-engineering.scenario.md
+  │   │   ├── data-validation.scenario.md
+  │   │   ├── eda-analysis.scenario.md
+  │   │   ├── environments-config.scenario.md
+  │   │   ├── experiment-tracking.scenario.md
   │   │   ├── fastapi-endpoint.scenario.md
   │   │   ├── ml-training-function.scenario.md
+  │   │   ├── mlops-pipeline.scenario.md
+  │   │   ├── observability.scenario.md
   │   │   └── security-sensitive-request.scenario.md
   │   └── workflows/
   │       └── quality.yml

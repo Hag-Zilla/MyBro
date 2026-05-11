@@ -34,3 +34,5 @@ Review this code for:
    - Logging at appropriate levels
 
 Reference standards: #file:.github/copilot-instructions.md
+Reference auth rules: #file:.github/instructions/auth-security.instructions.md
+Reference API rules: #file:.github/instructions/fastapi-api.instructions.md

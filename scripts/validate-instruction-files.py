@@ -10,10 +10,9 @@ It is intended to run in both pre-commit and CI.
 
 from __future__ import annotations
 
-from pathlib import Path
 import re
 import sys
-
+from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 INSTRUCTIONS_DIR = REPO_ROOT / ".github" / "instructions"
@@ -78,7 +77,9 @@ def main() -> int:
     """Run all instruction and prompt contract checks."""
     issues: list[str] = []
 
-    instruction_files = sorted(INSTRUCTIONS_DIR.glob("*.instructions.md"))
+    instruction_files = sorted(
+        f for f in INSTRUCTIONS_DIR.glob("*.instructions.md") if f.name != "TEMPLATE.instructions.md"
+    )
     prompt_files = sorted(PROMPTS_DIR.glob("*.prompt.md"))
 
     if not instruction_files:
