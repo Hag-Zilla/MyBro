@@ -62,6 +62,11 @@ Replace `<org>`, `<repo>`, and `<SPDX>` with actual values.
 
 MyProject does X to solve Y for Z audience.
 
+## Key Features
+
+- Feature A.
+- Feature B.
+
 ## Quick Start
 
 ```bash
@@ -70,4 +75,33 @@ cd myproject
 uv sync --group dev
 uv run pre-commit install
 ```
+
+## Architecture
+
+Describe the layered model or component diagram here.
+
+## Repository Structure
+
+```text
+project-root/
+├── src/<package>/
+├── tests/
+└── .github/
+```
+
+## Configuration and Customization
+
+Describe env vars, config files, and instruction files here.
+
+## Roadmap
+
+- Planned feature A.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Licensed under [MIT](LICENSE).
 ````

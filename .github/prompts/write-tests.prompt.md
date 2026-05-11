@@ -48,4 +48,5 @@ Generate unit tests for the following code using `pytest`:
 
 Ensure tests are concise and focused on one thing per test.
 
+<!-- No domain-specific instruction file applies — this prompt is intentionally language- and domain-agnostic. -->
 Reference standards: #file:.github/copilot-instructions.md
