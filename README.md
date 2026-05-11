@@ -78,14 +78,6 @@ environments, and repository governance.
     The script resolves the latest published release automatically and falls back
     to `main` if no release exists yet.
 
-    If you are validating local, unreleased changes from this repository checkout,
-    do not use `curl`: it downloads the current GitHub version, not your local
-    working tree. Run the local script instead:
-
-    ```bash
-    bash /path/to/MyBro/scripts/bootstrap-copilot.sh
-    ```
-
 3. Verify installation:
 
     ```bash
