@@ -1,5 +1,5 @@
 ---
-applyTo: "src/**,tests/**,scripts/**,notebooks/**"
+applyTo: "services/**,src/**,tests/**,scripts/**,notebooks/**"
 ---
 
 ## Purpose
@@ -11,41 +11,34 @@ imports, and references that match the expected directory structure.
 
 ```text
 project-root/
-├── src/<package>/              # Main source package (snake_case name)
-│   ├── __init__.py
-│   ├── api/                    # FastAPI routers and schemas
-│   ├── core/                   # Business logic, domain models
-│   ├── db/                     # Database models, migrations (Alembic)
-│   ├── ml/
-│   │   ├── training/           # Training scripts and pipelines
-│   │   └── inference/          # Serving, prediction endpoints
-│   └── utils/                  # Shared helpers
-├── tests/
-│   ├── unit/                   # Pure unit tests (no I/O)
-│   └── integration/            # Tests requiring external services
-├── notebooks/                  # EDA and experimentation only
-├── docs/                       # Additional documentation
+├── services/
+│   └── api/                    # FastAPI package (services.api)
+│       ├── main.py             # FastAPI application instance
+│       ├── auth/               # Auth module (router/schemas/service)
+│       ├── core/               # Config, security, exceptions, middleware
+│       ├── database/           # SQLAlchemy session + ORM models
+│       ├── routers/            # API routers (users, expenses, reports)
+│       ├── schemas/            # Pydantic schemas
+│       ├── services/           # Business logic layer
+│       ├── utils/              # Dependencies, branding, static assets
+│       ├── tests/              # Pytest test suite + load tests
+│       └── pyproject.toml      # API service metadata and dependencies
+├── docs/                       # Project documentation
 ├── scripts/                    # Utility and bootstrap scripts
-├── assets/                     # Static files (images, logos)
-├── .github/
-│   ├── copilot-instructions.md
-│   ├── dependabot.yml          # Automated dependency updates
-│   ├── instructions/           # Domain-specific instruction files
-│   ├── prompts/                # Reusable prompt templates
-│   ├── golden-prompts/         # Non-regression evaluation scenarios
-│   └── workflows/              # GitHub Actions CI/CD
-│       └── quality.yml         # Unified pipeline (main + develop branches)
-├── README.md
-├── CONTRIBUTING.md
-├── pyproject.toml
-├── .pre-commit-config.yaml
-└── .gitignore
+├── pyproject.toml              # Workspace root (uv orchestration)
+├── uv.lock                     # Locked dependency versions
+└── Makefile                    # Common local development commands
 ```
+
+Alternative profile (must be explicitly decided in `docs/STANDARDS.md`):
+`src/<package>/` as the source root for single-package repositories.
 
 ## Guidelines
 
-- All source code lives under `src/<package>/`; never place modules at the repo root.
-- Test files mirror the `src/` structure: `tests/unit/test_<module>.py`.
+- Default source root is `services/api/`; use `src/<package>/` only when explicitly
+  approved in `docs/STANDARDS.md`.
+- Never place production modules at the repository root.
+- Test files mirror the selected source layout.
 - `notebooks/` is for exploration only; no production logic belongs there.
 - `scripts/` contains executable utilities; each script must be self-contained.
 - Use snake_case for all Python file and directory names.
@@ -76,11 +69,14 @@ Every Python module must follow this section order:
 ## Examples
 
 ```text
-# Correct: module inside src/<package>/
-src/myapp/core/preprocessing.py
+# Correct (default profile): module inside services/api/
+services/api/core/preprocessing.py
 
 # Correct: matching test
-tests/unit/test_preprocessing.py
+services/api/tests/test_preprocessing.py
+
+# Correct (alternative profile): module inside src/<package>/
+src/myapp/core/preprocessing.py
 
 # Wrong: module at repo root
 myapp_utils.py

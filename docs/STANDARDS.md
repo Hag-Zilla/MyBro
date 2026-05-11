@@ -16,13 +16,14 @@ and is automatically injected into Copilot context via `copilot-instructions.md`
 
 1. [Stack and Tooling](#stack-and-tooling)
 2. [Target Architecture](#target-architecture)
-3. [Code Style Policy](#code-style-policy)
-4. [Testing Policy](#testing-policy)
-5. [Security Policy](#security-policy)
-6. [Data Engineering Policy](#data-engineering-policy)
-7. [API Design Policy](#api-design-policy)
-8. [Observability Policy](#observability-policy)
-9. [Branch and Release Strategy](#branch-and-release-strategy)
+3. [Target Directory Structure](#target-directory-structure)
+4. [Code Style Policy](#code-style-policy)
+5. [Testing Policy](#testing-policy)
+6. [Security Policy](#security-policy)
+7. [Data Engineering Policy](#data-engineering-policy)
+8. [API Design Policy](#api-design-policy)
+9. [Observability Policy](#observability-policy)
+10. [Branch and Release Strategy](#branch-and-release-strategy)
 
 ---
 
@@ -62,6 +63,19 @@ The default target architecture is a layered, modular service with clear boundar
 - Domain layer must not import framework, database, or network clients.
 - External integrations (DB, queues, APIs) are isolated behind adapters.
 - Cross-cutting concerns (auth, logging, tracing) are centralized and reusable.
+
+---
+
+## Target Directory Structure
+
+Repository structure is a project-level decision and must follow these constraints:
+
+- Separate source code, tests, docs, scripts, and assets at top level.
+- Keep business logic isolated from framework and infrastructure concerns.
+- Enforce predictable naming and package boundaries for generated code.
+
+Detailed layout, naming conventions, and file placement rules are defined in:
+`.github/instructions/project-structure.instructions.md`.
 
 ---
 
