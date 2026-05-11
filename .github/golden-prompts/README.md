@@ -30,7 +30,15 @@ Use these supporting files:
 
 ## Scenarios
 
+- [adversarial-ambiguous.scenario.md](adversarial-ambiguous.scenario.md)
+- [code-review-request.scenario.md](code-review-request.scenario.md)
+- [data-engineering.scenario.md](data-engineering.scenario.md)
+- [data-validation.scenario.md](data-validation.scenario.md)
+- [eda-analysis.scenario.md](eda-analysis.scenario.md)
+- [environments-config.scenario.md](environments-config.scenario.md)
+- [experiment-tracking.scenario.md](experiment-tracking.scenario.md)
 - [fastapi-endpoint.scenario.md](fastapi-endpoint.scenario.md)
 - [ml-training-function.scenario.md](ml-training-function.scenario.md)
+- [mlops-pipeline.scenario.md](mlops-pipeline.scenario.md)
+- [observability.scenario.md](observability.scenario.md)
 - [security-sensitive-request.scenario.md](security-sensitive-request.scenario.md)
-- [code-review-request.scenario.md](code-review-request.scenario.md)

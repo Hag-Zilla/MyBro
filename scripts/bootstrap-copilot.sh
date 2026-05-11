@@ -3,7 +3,10 @@
 #
 # Run this script from the ROOT of a new local git repository:
 #
-#   curl -sSL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh | bash
+#   curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh \
+#     -o /tmp/bootstrap-copilot.sh
+#   bash /tmp/bootstrap-copilot.sh
+#   rm /tmp/bootstrap-copilot.sh
 #
 #   — or, if you have the script locally —
 #
@@ -20,7 +23,18 @@
 set -euo pipefail
 
 MYBRO_REPO="https://github.com/Hag-Zilla/MyBro.git"
-MYBRO_BRANCH="main"
+
+# Resolve the latest release tag from the GitHub API; fall back to main.
+_latest_tag=$(curl -sSfL "https://api.github.com/repos/Hag-Zilla/MyBro/releases/latest" \
+  2>/dev/null | grep '"tag_name"' | cut -d'"' -f4)
+
+if [[ -n "${_latest_tag}" ]]; then
+  MYBRO_BRANCH="${_latest_tag}"
+  echo "Using latest release: ${MYBRO_BRANCH}"
+else
+  MYBRO_BRANCH="main"
+  echo "No release found — using branch: ${MYBRO_BRANCH}"
+fi
 
 # ── Checks ────────────────────────────────────────────────────────────────────
 
@@ -73,9 +87,11 @@ copy_file() {
   cp "${src}" "${dest}"
 }
 
-for file in ".github/copilot-instructions.md"; do
-  [[ -f "${TMP_DIR}/${file}" ]] && copy_file "${TMP_DIR}/${file}" "${TARGET_REPO}/${file}"
-done
+if [[ -f "${TMP_DIR}/.github/copilot-instructions.md" ]]; then
+  copy_file \
+    "${TMP_DIR}/.github/copilot-instructions.md" \
+    "${TARGET_REPO}/.github/copilot-instructions.md"
+fi
 
 for dir in ".github/instructions" ".github/prompts" ".github/golden-prompts"; do
   if [[ -d "${TMP_DIR}/${dir}" ]]; then

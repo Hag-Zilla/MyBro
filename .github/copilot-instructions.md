@@ -18,8 +18,9 @@ quality, and prompt governance.
 1. System and platform policies
 2. User request in current chat
 3. Global instructions in this file
-4. Path-specific instructions in `.github/instructions/`
-5. Prompt templates in `.github/prompts/`
+4. Repository standards file: `./docs/STANDARDS.md` (when present in the target repo)
+5. Path-specific instructions in `.github/instructions/`
+6. Prompt templates in `.github/prompts/`
 
 ## Conflict Resolution
 
@@ -53,6 +54,16 @@ quality, and prompt governance.
   `README.md` to reflect the change before considering the task complete.
 - When proposing solutions, reference industry best practices and state-of-the-art
   approaches; explain trade-offs and justify recommendations.
+- In target repositories, if `./docs/STANDARDS.md` exists, treat it as a required source
+  of truth for development standards and align all proposals and generated code with it.
+
+### Repository Standards Integration
+
+- At the start of a coding task, explicitly check whether `./docs/STANDARDS.md` exists in
+  the current repository.
+- If present, read and apply its rules before implementing changes.
+- If a conflict appears between this file and `./docs/STANDARDS.md`, prefer the most
+  specific rule; if still ambiguous, ask a clarifying question.
 
 ### Instruction and Prompt Files
 
@@ -78,8 +89,7 @@ quality, and prompt governance.
 ## General Preferences
 
 - Code Style: Follow PEP 8, explicit names, short functions (<= 50 lines), type hints
-  when possible. Use an automatic formatter to ensure compliance (prefer `black` +
-  `isort`).
+  when possible. Use `ruff format` for formatting and `ruff check` for linting.
 - Docstrings: All functions and classes must include a docstring compliant with
   PEP 257; document parameters, return values, and exceptions. Prefer Google or NumPy
   style.
@@ -92,63 +102,16 @@ quality, and prompt governance.
 
 ## Recommended Tools
 
-- Automatic Formatting: `black` (configurable via `pyproject.toml`).
-- Import Sorting: `isort`.
-- Linting: `ruff` or `flake8` to detect PEP8 violations and common errors.
-- Git Hooks: use `pre-commit` to run `black`, `isort`, and `ruff/flake8` before each
-  commit.
+- Formatting and Linting: `ruff` — replaces `black`, `isort`, and `flake8` in a single
+  tool. Configure via `[tool.ruff]` in `pyproject.toml`.
+- Git Hooks: use `pre-commit` with `ruff` and `ruff-format` hooks.
 
-## Docker and Containerization
+## Domain-Specific Guidelines
 
-- Provide lightweight and reproducible Dockerfiles (multi-stage builds if needed).
-- Expose only necessary ports; set `USER` non-root when possible.
-- Include instructions to build and run locally.
-
-## Kubernetes and Deployment
-
-- Prefer minimal Helm manifests or kustomize templates.
-- Always propose requests/limits for CPU and memory.
-- Suggest probes (`readiness`, `liveness`) and deployment strategies (rolling updates).
-
-## FastAPI
-
-- Use Pydantic for input/output model validation.
-- Document routes via OpenAPI (docstrings + types).
-- Propose patterns for API testing (TestClient + fixtures).
-
-## Observability (Prometheus / Grafana / Loki)
-
-- Propose relevant application metrics (latency, errors, counters).
-- Add basic instrumentation (Prometheus client) and Grafana dashboard examples.
-- Suggest structured log format (JSON) compatible with Loki.
-
-## Data Science and Analysis
-
-- Structure EDA notebooks with sections: Imports, Configuration, Data Loading,
-  Analysis, Conclusions.
-- Set random seeds early; clear notebook outputs before committing.
-- Prefer `seaborn` or `plotly.express` for visualizations; always label axes.
-- Use SHAP for model-agnostic feature importance.
-
-## MLOps Best Practices
-
-- Separate training code from service code (inference).
-- Provide CI examples for training and deployment (e.g., GitHub Actions).
-- Suggest model validation (unit tests + prediction integration tests).
-- Use MLflow or equivalent for experiment tracking; log params, metrics, artifacts.
-
-## Data Engineering
-
-- Design pipelines as idempotent, incremental operations.
-- Parameterize all SQL queries; never use string interpolation for values.
-- Use Alembic for all schema migrations; write reversible `upgrade`/`downgrade`.
-- Log row counts at each pipeline boundary; route failures to dead-letter tables.
-
-## Authentication and Security
-
-- Use `OAuth2PasswordBearer` + `Depends(get_current_user)` for protected routes.
-- Set JWT access token expiry <= 15 min; use refresh tokens for sessions.
-- Load all secrets via `pydantic-settings`; mark as `SecretStr`; never log them.
+Rules for FastAPI, auth/security, observability, data engineering, ML training,
+inference, MLOps pipelines, EDA, notebooks, and environments are defined in the
+path-specific instruction files under `.github/instructions/`. They are applied
+automatically based on the active file path (`applyTo` pattern).
 
 ## Restrictions and Prohibitions
 
@@ -175,7 +138,5 @@ quality, and prompt governance.
 
 ## Branch Strategy
 
-- **`main`**: production branch — full CI/CD pipelines (lint, test, security scan, build,
-  deploy). Merges require passing all checks and at least one review.
-- **`dev`**: development/integration branch — lighter pipelines (lint + fast tests only).
-  Used for iterative work and validation before promoting to `main`.
+Branch naming, CI pipeline scope, and merge policies are defined in `./docs/STANDARDS.md`
+(present in each target repository). Refer to that file for authoritative branch rules.

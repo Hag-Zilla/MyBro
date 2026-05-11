@@ -1,5 +1,5 @@
 ---
-applyTo: "**"
+applyTo: "**/README.md"
 ---
 
 ## Purpose
@@ -17,12 +17,14 @@ pattern and minimum required information.
 4. **Key Features** — Bulleted list of the main capabilities (5–8 items max).
 5. **Quick Start** — Numbered steps: clone → environment setup → run.
    Include the minimum commands to get a working state.
-6. **Architecture & File Structure** — High-level diagram or tree view of the project
-   layout (reference `project-structure.instructions.md`).
-7. **Configuration & Customization** — How to adapt the project (env vars, config
+6. **Architecture** — Layer model or component interaction description. No file tree.
+7. **Repository Structure** — Tree view of the project layout
+   (reference `project-structure.instructions.md`).
+8. **Configuration & Customization** — How to adapt the project (env vars, config
    files, instruction files). Include language and branch strategy tables.
-8. **Contributing** — Link to `CONTRIBUTING.md`; one-sentence summary of the workflow.
-9. **License** — License name and link to `LICENSE`.
+9. **Roadmap** — Optional. Planned features not yet implemented; omit if empty.
+10. **Contributing** — Link to `CONTRIBUTING.md`; one-sentence summary of the workflow.
+11. **License** — License name and link to `LICENSE`.
 
 ## Guidelines
 
@@ -40,7 +42,7 @@ pattern and minimum required information.
 ## Badges (standard set)
 
 ```markdown
-![CI](https://github.com/<org>/<repo>/actions/workflows/docs-quality.yml/badge.svg)
+![CI](https://github.com/<org>/<repo>/actions/workflows/quality.yml/badge.svg)
 ![GitHub release](https://img.shields.io/github/v/release/<org>/<repo>)
 ![License](https://img.shields.io/badge/License-<SPDX>-lightgrey.svg)
 ![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen.svg)
@@ -53,19 +55,53 @@ Replace `<org>`, `<repo>`, and `<SPDX>` with actual values.
 ````markdown
 # MyProject — Short tagline
 
-![CI](https://github.com/org/myproject/actions/workflows/docs-quality.yml/badge.svg)
+![CI](https://github.com/org/myproject/actions/workflows/quality.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)
 
 ## About
 
 MyProject does X to solve Y for Z audience.
 
+## Key Features
+
+- Feature A.
+- Feature B.
+
 ## Quick Start
 
 ```bash
 git clone https://github.com/org/myproject.git
 cd myproject
-pip install -e ".[dev]"
-pre-commit install
+uv sync --group dev
+uv run pre-commit install
 ```
+
+## Architecture
+
+Describe the layered model or component diagram here.
+
+## Repository Structure
+
+```text
+project-root/
+├── src/<package>/
+├── tests/
+└── .github/
+```
+
+## Configuration and Customization
+
+Describe env vars, config files, and instruction files here.
+
+## Roadmap
+
+- Planned feature A.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+Licensed under [MIT](LICENSE).
 ````
