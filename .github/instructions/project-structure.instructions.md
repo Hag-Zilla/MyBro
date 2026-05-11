@@ -52,6 +52,27 @@ project-root/
 - Each Python package directory must contain an `__init__.py`.
 - New top-level directories require a justification comment in `README.md`.
 
+### Naming Conventions
+
+- **Functions and variables**: `snake_case` — `process_payment()`, `user_count`
+- **Classes**: `PascalCase` — `UserService`, `HTTPClient`
+- **Constants**: `SCREAMING_SNAKE_CASE` — `MAX_RETRIES`, `DEFAULT_TIMEOUT`
+- **Private items**: `_underscore_prefix` — `_internal_helper()`, `_config_cache`
+- Never use double underscore (`__`) except for Python name mangling
+- Never use camelCase for Python identifiers
+
+### Python File Internal Structure
+
+Every Python module must follow this section order:
+
+1. File docstring
+2. Imports (stdlib → third-party → local, alphabetical within each group)
+3. Constants (`SCREAMING_SNAKE_CASE`; private constants with `_prefix`)
+4. Private helpers (functions and classes prefixed with `_`)
+5. Public classes and functions
+6. Module setup and exports (`__all__`, router registration)
+7. CLI entry point (`if __name__ == "__main__":`) when applicable
+
 ## Examples
 
 ```text

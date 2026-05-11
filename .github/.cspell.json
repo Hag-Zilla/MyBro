@@ -48,6 +48,8 @@
     "dtypes",
     "matplotlib",
     "savefig",
+    "conftest",
+    "stdlib",
     "pyplot",
     "endswith",
     "figsize",

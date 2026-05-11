@@ -16,17 +16,32 @@ Generate unit tests for the following code using `pytest`:
        assert result == expected
    ```
 
+   Name tests as `test_<function>_<scenario>` (e.g., `test_create_user_duplicate_username`).
+   Group related tests in a `TestXxxClass` when testing a service or class.
+
 2. **Coverage**:
    - Happy path (valid inputs)
    - Edge cases (empty, None, boundary values)
    - Error cases (invalid inputs, exceptions)
 
-3. **Fixtures** for reusable setup:
+3. **Fixtures** for reusable setup — place shared fixtures in `conftest.py`:
 
    ```python
+   # conftest.py
+   import pytest
+
+   @pytest.fixture
+   def db():
+       """Provide a clean in-memory DB session for each test."""
+       Base.metadata.create_all(bind=engine)
+       session = SessionLocal()
+       yield session
+       session.close()
+       Base.metadata.drop_all(bind=engine)
+
    @pytest.fixture
    def sample_data():
-       return {...}
+       return {"id": 1, "name": "test"}
    ```
 
 4. **Mocking** external dependencies (DB, API calls):

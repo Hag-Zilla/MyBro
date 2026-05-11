@@ -67,6 +67,18 @@ For files under [.github/prompts/](.github/prompts):
 - Mention any potential conflict risk with existing instructions
 - Confirm CI checks are green
 
+## Pre-Commit Checklist
+
+Before opening a PR, verify:
+
+- [ ] All public functions and classes have docstrings (Google style)
+- [ ] Type hints on all function signatures
+- [ ] No magic numbers — use named constants
+- [ ] No bare `except: pass` — handle or re-raise with context
+- [ ] No hardcoded secrets — use environment variables
+- [ ] Tests written and passing (`uv run pytest`)
+- [ ] Pre-commit hooks pass (`uv run pre-commit run --all-files`)
+
 ## Commit Message Convention
 
 Use concise messages:
