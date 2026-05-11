@@ -8,7 +8,7 @@
   **Built for Python, data, ML, MLOps, and API teams that need consistent AI-assisted development.**
 </div>
 
-[![CI](https://github.com/Hag-Zilla/MyBro/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Hag-Zilla/MyBro/actions/workflows/quality.yml) [![GitHub release](https://img.shields.io/github/v/release/Hag-Zilla/MyBro)](https://github.com/Hag-Zilla/MyBro/releases) [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen.svg)](.pre-commit-config.yaml)
+[![quality](https://img.shields.io/github/actions/workflow/status/Hag-Zilla/MyBro/quality.yml?branch=main&label=quality)](https://github.com/Hag-Zilla/MyBro/actions/workflows/quality.yml) [![GitHub release](https://img.shields.io/github/v/release/Hag-Zilla/MyBro)](https://github.com/Hag-Zilla/MyBro/releases) [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen.svg)](.pre-commit-config.yaml)
 [![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-customized-black.svg)](.github/copilot-instructions.md)
 
 MyBro provides a structured governance layer for GitHub Copilot: global instructions,
