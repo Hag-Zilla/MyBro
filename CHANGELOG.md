@@ -15,6 +15,8 @@ Versioning for tagged releases.
   environments, observability, experiment tracking, and MLOps scenarios.
 - `project-structure.instructions.md` aligned with the target monorepo topology.
 - Dependabot configuration for GitHub Actions and Python development dependencies.
+- `docs/` added to the sparse-checkout set in `bootstrap-copilot.sh` so `docs/STANDARDS.md`
+  is installed into target repositories.
 
 ### Changed
 
@@ -24,9 +26,22 @@ Versioning for tagged releases.
   and instruction contract checks.
 - Clarified README and CONTRIBUTING responsibilities around standards, branching, and
   contributor workflow.
+- Aligned pre-commit `markdownlint-cli2` version from `v0.17.2` to `v0.22.1` to match
+  CI and catch rules such as MD060 (table column style) locally.
+- Fixed README table separator style (MD060) and CI badge URL.
+- Removed outdated inline instructions for validating local bootstrap changes from README.
+
+### Fixed
+
+- Bootstrap script (`bootstrap-copilot.sh`) now correctly falls back to `main` when no
+  GitHub release exists. The GitHub API `grep` pipeline was exiting non-zero under
+  `set -euo pipefail`, aborting the script before the fallback branch could be set.
+  Fixed by appending `|| true` to the pipeline.
 
 ### Security
 
 - Pinned GitHub Actions workflows by SHA and enforced read-only workflow permissions.
 - Reworked bootstrap guidance to avoid `curl | bash` usage and prefer explicit
   download-then-run installation.
+- Bumped `DavidAnson/markdownlint-cli2-action` to v23.2.0, `actions/checkout` to
+  v6.0.2, and `streetsidesoftware/cspell-action` to v8.4.0 via Dependabot.
