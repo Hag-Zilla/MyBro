@@ -8,7 +8,7 @@
   **Built for Python, data, ML, MLOps, and API teams that need consistent AI-assisted development.**
 </div>
 
-[![CI](https://github.com/Hag-Zilla/MyBro/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/Hag-Zilla/MyBro/actions/workflows/quality.yml) [![GitHub release](https://img.shields.io/github/v/release/Hag-Zilla/MyBro)](https://github.com/Hag-Zilla/MyBro/releases) [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen.svg)](.pre-commit-config.yaml)
+[![quality](https://img.shields.io/github/actions/workflow/status/Hag-Zilla/MyBro/quality.yml?branch=main&label=quality)](https://github.com/Hag-Zilla/MyBro/actions/workflows/quality.yml) [![GitHub release](https://img.shields.io/github/v/release/Hag-Zilla/MyBro)](https://github.com/Hag-Zilla/MyBro/releases) [![License](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](LICENSE) [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen.svg)](.pre-commit-config.yaml)
 [![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-customized-black.svg)](.github/copilot-instructions.md)
 
 MyBro provides a structured governance layer for GitHub Copilot: global instructions,
@@ -56,28 +56,17 @@ environments, and repository governance.
 
 ## Quick Start
 
-1. Clone the repository:
+1. Ensure you are at the root of a git repository.
+
+    For a new repository:
 
     ```bash
-    git clone https://github.com/Hag-Zilla/MyBro.git
-    cd MyBro
+    mkdir my-target-repo
+    cd my-target-repo
+    git init
     ```
 
-1. Set up the development environment:
-
-    ```bash
-    uv sync --group dev
-    uv run pre-commit install
-    uv run pre-commit install-hooks
-    ```
-
-1. Validate everything locally:
-
-    ```bash
-    uv run pre-commit run --all-files
-    ```
-
-1. Use the bootstrap script in a target repository:
+2. Download and run the bootstrap script:
 
     ```bash
     curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh \
@@ -89,22 +78,38 @@ environments, and repository governance.
     The script resolves the latest published release automatically and falls back
     to `main` if no release exists yet.
 
-1. After bootstrap, adapt the target repository before relying on Copilot output:
+    If you are validating local, unreleased changes from this repository checkout,
+    do not use `curl`: it downloads the current GitHub version, not your local
+    working tree. Run the local script instead:
+
+    ```bash
+    bash /path/to/MyBro/scripts/bootstrap-copilot.sh
+    ```
+
+3. Verify installation:
+
+    ```bash
+    test -f .github/copilot-instructions.md
+    test -d .github/instructions
+    test -d .github/prompts
+    test -d .github/golden-prompts
+    test -f docs/STANDARDS.md
+    ```
+
+4. Adapt the target repository before relying on Copilot output:
 
 - review `.github/copilot-instructions.md`
-- tailor `./docs/STANDARDS.md` to the target project
+- tailor `docs/STANDARDS.md` to the target project
 - keep only the instruction and prompt files that match the target stack
 
-The bootstrap installs:
+If your target repository already uses pre-commit, run your usual checks after bootstrap.
 
-- `.github/copilot-instructions.md`
-- `.github/instructions/`
-- `.github/prompts/`
-- `.github/golden-prompts/`
+In target repositories, `docs/STANDARDS.md` is the local source of truth for project
+decisions. Keep architectural decisions there, and keep implementation guidance in
+`.github/instructions/`.
 
-  In target repositories, `./docs/STANDARDS.md` is the local source of truth for project
-  decisions. Keep architectural decisions there, and keep implementation guidance in
-  `.github/instructions/`.
+If you want to contribute to MyBro itself rather than bootstrap it into another
+repository, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Architecture
 
@@ -228,38 +233,12 @@ Release notes and notable governance changes are tracked in [CHANGELOG.md](CHANG
 
 ## Contributing
 
-Contributions are welcome. Keep changes focused and testable.
-
-Use this workflow:
-
-1. Create a focused branch from `develop`.
-1. Update instructions/prompts/scenarios with clear intent.
-1. Run local validation: `uv run pre-commit run --all-files`
-1. Open a PR with rationale, conflict risks, and CI passing.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for full details.
-
-### Adding or Extending Instructions
-
-To add a new domain instruction:
-
-1. Copy `.github/instructions/TEMPLATE.instructions.md`
-2. Set a precise `applyTo` pattern
-3. Add actionable guidelines with one realistic example
-4. Reference `.github/copilot-instructions.md`
-
-For prompt templates in `.github/prompts/`:
-
-- State clear objective
-- Add explicit constraints
-- Include measurable expected outputs
-- Reference instructions with `#file:` tags
-
-### Branch Strategy
-
-Branch naming, merge policy, and release tagging are defined in
-[docs/STANDARDS.md](docs/STANDARDS.md). Contribution workflow is in
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome.
+Use focused PRs with clear intent and run local checks before opening a pull request.
+Operational setup, validation commands, checklists, and authoring conventions are
+documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+Normative branch strategy and policy decisions are defined in
+[docs/STANDARDS.md](docs/STANDARDS.md).
 
 ## Roadmap
 
