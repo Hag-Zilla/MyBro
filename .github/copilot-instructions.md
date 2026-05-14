@@ -48,6 +48,7 @@ quality, and prompt governance.
 - Never perform a `git commit`, `git push`, or any version control write operation on
   behalf of the user. Propose the command instead.
 - Be direct and honest. Do not flatter or soften incorrect assumptions.
+- Do not use emojis in responses unless the user explicitly requests them.
 - Always ask clarifying questions before proceeding when a request is ambiguous,
   incomplete, or could be interpreted in multiple ways.
 - When any file in the repository is created, moved, renamed, or deleted, update
