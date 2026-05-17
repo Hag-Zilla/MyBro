@@ -78,6 +78,10 @@ environments, and repository governance.
     The script resolves the latest published release automatically and falls back
     to `main` if no release exists yet.
 
+    It also appends ignore rules to `.gitignore` for the bootstrapped directories:
+    `.github/instructions/`, `.github/prompts/` and `.github/golden-prompts/`, and
+    `docs/`.
+
 3. Verify installation:
 
     ```bash
@@ -95,6 +99,16 @@ environments, and repository governance.
 - keep only the instruction and prompt files that match the target stack
 
 If your target repository already uses pre-commit, run your usual checks after bootstrap.
+
+To check and apply governance updates later in an already-bootstrapped repository:
+
+```bash
+curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/check-updates.sh \
+  -o /tmp/check-updates.sh
+bash /tmp/check-updates.sh --check
+bash /tmp/check-updates.sh --apply
+rm /tmp/check-updates.sh
+```
 
 In target repositories, `docs/STANDARDS.md` is the local source of truth for project
 decisions. Keep architectural decisions there, and keep implementation guidance in
@@ -123,7 +137,8 @@ Each component has a dedicated role in the governance lifecycle.
 | `.github/prompts/` | Provides reusable templates for recurring engineering requests. | During standard tasks (auth, tests, ETL, observability, review). | More complete and predictable user requests. |
 | `.github/golden-prompts/` | Defines non-regression scenarios and scoring criteria. | After changing instructions/prompts/governance. | Pass/Warn/Fail evidence for behavior drift. |
 | `scripts/bootstrap-copilot.sh` | Installs governance assets into a target repository. | During initial bootstrap. | Ready-to-use `.github/` governance structure. |
-| `scripts/validate-instruction-files.py` | Validates instruction/prompt contracts (frontmatter, sections, references). | In local checks and CI gates. | Explicit failure messages before merge. |
+| `scripts/check-updates.sh` | Checks and applies governance updates in already-bootstrapped repositories. | During maintenance and synchronization with newer MyBro governance files. | Up-to-date governance files with explicit review-before-commit workflow. |
+| `scripts/validate_instruction_files.py` | Validates instruction/prompt contracts (frontmatter, sections, references). | In local checks and CI gates. | Explicit failure messages before merge. |
 | `.github/workflows/quality.yml` | Runs quality controls on `main` and `develop`. | On push and pull request. | CI status for markdown, spelling, contracts, and links. |
 | `.pre-commit-config.yaml` | Mirrors CI checks in local development. | Before opening a PR. | Early feedback and reduced CI surprises. |
 
@@ -186,8 +201,9 @@ MyBro/
 │   └── STANDARDS.md
 ├── scripts/
 │   ├── bootstrap-copilot.sh
+│   ├── check-updates.sh
 │   ├── check-links.sh
-│   └── validate-instruction-files.py
+│   └── validate_instruction_files.py
 ├── CONTRIBUTING.md
 ├── README.md
 ├── LICENSE
@@ -208,6 +224,17 @@ Language behavior is defined in `.github/copilot-instructions.md`.
 | --- | --- | --- |
 | Interaction language | English | Language for user-facing assistant responses |
 
+### Governance Update Approval
+
+Instruction and prompt governance can be improved iteratively from recurring chat
+patterns, but updates are approval-gated.
+
+- The agent may propose updates to `.github/copilot-instructions.md`,
+  `.github/instructions/`, and `.github/prompts/`.
+- No governance file is modified until the user explicitly approves in the current
+  conversation.
+- Approval keyword: `APPROVE-INSTRUCTIONS`.
+
 ### Quality Workflow
 
 All branches (`main`, `develop`) enforce the same CI gates:
@@ -217,7 +244,7 @@ Implementation:
 
 - Workflow file: `.github/workflows/quality.yml`
 - Local mirror: `.pre-commit-config.yaml`
-- Contract validator: `scripts/validate-instruction-files.py`
+- Contract validator: `scripts/validate_instruction_files.py`
 
 ## Changelog
 
@@ -234,16 +261,18 @@ Normative branch strategy and policy decisions are defined in
 
 ## Roadmap
 
-Planned features for future releases:
+Planned improvements for upcoming releases:
 
-- **Custom agent modes** (`.github/agents/`):
-  Define named VS Code Copilot agents with dedicated instructions, tool restrictions, and
-  interaction modes (e.g., a `DataReviewer` agent or a `MLOpsDebugger` agent). These
-  complement the existing instruction files with persistent, selectable agent personas.
-- **Automated golden-prompt evaluation**: Script-driven scenario evaluation replacing
-  the current manual copy-paste workflow, compatible with CI.
-- **Update script for bootstrapped repositories**: A `check-updates.sh` that pulls the
-  latest instruction files from MyBro into an already-bootstrapped target repository.
+- **Detailed dry-run for update workflow**: Add a preview mode with file-by-file diffs
+  before applying changes in `scripts/check-updates.sh`.
+- **Safe update policy**: Define overwrite rules for local customizations and add an
+  explicit backup/restore option.
+- **Automated shell script tests**: Add CI tests covering success, idempotency, and
+  error paths for `scripts/bootstrap-copilot.sh` and `scripts/check-updates.sh`.
+- **Remote script integrity checks**: Document and support optional checksum/signature
+  validation for downloaded bootstrap/update scripts.
+- **Release workflow hardening**: Add a repeatable release checklist and lightweight
+  automation for changelog-to-release-note generation.
 
 ## 💬 Support
 

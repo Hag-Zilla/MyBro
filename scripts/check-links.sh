@@ -12,4 +12,10 @@ else
     exit 1
 fi
 
-exec "$LYCHEE_BIN" --no-progress --verbose --max-concurrency 8 ./**/*.md
+exec "$LYCHEE_BIN" \
+    --no-progress \
+    --verbose \
+    --max-concurrency 8 \
+    --max-retries 3 \
+    --retry-wait-time 2 \
+    ./**/*.md

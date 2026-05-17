@@ -67,7 +67,8 @@
     "classmethod",
     "appuser",
     "pipefail",
-    "Anson"
+    "Anson",
+    "lifecycles"
   ],
   "ignorePaths": [
     "LICENSE"

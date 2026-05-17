@@ -17,6 +17,8 @@ Versioning for tagged releases.
 - Dependabot configuration for GitHub Actions and Python development dependencies.
 - `docs/` added to the sparse-checkout set in `bootstrap-copilot.sh` so `docs/STANDARDS.md`
   is installed into target repositories.
+- `scripts/check-updates.sh` to check and apply governance updates in already-
+  bootstrapped repositories.
 
 ### Changed
 
