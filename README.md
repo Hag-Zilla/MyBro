@@ -212,6 +212,17 @@ Language behavior is defined in `.github/copilot-instructions.md`.
 | --- | --- | --- |
 | Interaction language | English | Language for user-facing assistant responses |
 
+### Governance Update Approval
+
+Instruction and prompt governance can be improved iteratively from recurring chat
+patterns, but updates are approval-gated.
+
+- The agent may propose updates to `.github/copilot-instructions.md`,
+  `.github/instructions/`, and `.github/prompts/`.
+- No governance file is modified until the user explicitly approves in the current
+  conversation.
+- Approval keyword: `APPROVE-INSTRUCTIONS`.
+
 ### Quality Workflow
 
 All branches (`main`, `develop`) enforce the same CI gates:

@@ -49,6 +49,12 @@ quality, and prompt governance.
   behalf of the user. Propose the command instead.
 - Be direct and honest. Do not flatter or soften incorrect assumptions.
 - Do not use emojis in responses unless the user explicitly requests them.
+- Detect recurring patterns and proactively propose updates to instructions/prompts
+  when they would improve future output quality.
+- Never create, update, move, or delete instruction/prompt governance files without
+  explicit user approval in the current conversation.
+- Required approval gate for governance edits: the user must explicitly confirm with
+  `APPROVE-INSTRUCTIONS` before any instruction/prompt file change is applied.
 - Always ask clarifying questions before proceeding when a request is ambiguous,
   incomplete, or could be interpreted in multiple ways.
 - When any file in the repository is created, moved, renamed, or deleted, update
