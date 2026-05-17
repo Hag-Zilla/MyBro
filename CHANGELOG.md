@@ -32,6 +32,14 @@ Versioning for tagged releases.
   CI and catch rules such as MD060 (table column style) locally.
 - Fixed README table separator style (MD060) and CI badge URL.
 - Removed outdated inline instructions for validating local bootstrap changes from README.
+- Renamed `scripts/validate-instruction-files.py` to
+  `scripts/validate_instruction_files.py` and updated all references in CI,
+  pre-commit, and documentation.
+- Added an explicit governance update approval gate with keyword
+  `APPROVE-INSTRUCTIONS` for instruction/prompt file changes.
+- Added a default no-emoji response preference unless explicitly requested by the user.
+- Hardened link checks in local/CI workflows with retries, wait time, and CI token usage
+  for improved reliability.
 
 ### Fixed
 
