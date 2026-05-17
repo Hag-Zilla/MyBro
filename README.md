@@ -127,7 +127,7 @@ Each component has a dedicated role in the governance lifecycle.
 | `.github/prompts/` | Provides reusable templates for recurring engineering requests. | During standard tasks (auth, tests, ETL, observability, review). | More complete and predictable user requests. |
 | `.github/golden-prompts/` | Defines non-regression scenarios and scoring criteria. | After changing instructions/prompts/governance. | Pass/Warn/Fail evidence for behavior drift. |
 | `scripts/bootstrap-copilot.sh` | Installs governance assets into a target repository. | During initial bootstrap. | Ready-to-use `.github/` governance structure. |
-| `scripts/validate-instruction-files.py` | Validates instruction/prompt contracts (frontmatter, sections, references). | In local checks and CI gates. | Explicit failure messages before merge. |
+| `scripts/validate_instruction_files.py` | Validates instruction/prompt contracts (frontmatter, sections, references). | In local checks and CI gates. | Explicit failure messages before merge. |
 | `.github/workflows/quality.yml` | Runs quality controls on `main` and `develop`. | On push and pull request. | CI status for markdown, spelling, contracts, and links. |
 | `.pre-commit-config.yaml` | Mirrors CI checks in local development. | Before opening a PR. | Early feedback and reduced CI surprises. |
 
@@ -191,7 +191,7 @@ MyBro/
 ├── scripts/
 │   ├── bootstrap-copilot.sh
 │   ├── check-links.sh
-│   └── validate-instruction-files.py
+│   └── validate_instruction_files.py
 ├── CONTRIBUTING.md
 ├── README.md
 ├── LICENSE
@@ -221,7 +221,7 @@ Implementation:
 
 - Workflow file: `.github/workflows/quality.yml`
 - Local mirror: `.pre-commit-config.yaml`
-- Contract validator: `scripts/validate-instruction-files.py`
+- Contract validator: `scripts/validate_instruction_files.py`
 
 ## Changelog
 

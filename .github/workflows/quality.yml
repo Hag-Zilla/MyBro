@@ -33,7 +33,7 @@ jobs:
           files: "**/*.md"
 
       - name: Instruction contract checks
-        run: python3 scripts/validate-instruction-files.py
+        run: python3 scripts/validate_instruction_files.py
 
       - name: Python lint and format check
         run: |

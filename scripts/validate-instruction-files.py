@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# pylint: disable=invalid-name
 """Validate instruction and prompt governance contracts.
 
 This script enforces repository conventions for:

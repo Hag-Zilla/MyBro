@@ -35,9 +35,9 @@ repos:
   # Link checks (aligned with CI lychee settings)
   - repo: local
     hooks:
-      - id: validate-instruction-files
+      - id: validate_instruction_files
         name: Instruction contract checks
-        entry: python3 scripts/validate-instruction-files.py
+        entry: python3 scripts/validate_instruction_files.py
         language: system
         pass_filenames: false
 

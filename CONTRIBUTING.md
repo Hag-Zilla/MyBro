@@ -44,7 +44,7 @@ uv run pre-commit run --all-files
 ```
 
 Instruction contracts are also validated automatically by
-`scripts/validate-instruction-files.py`.
+`scripts/validate_instruction_files.py`.
 
 ## Authoring Rules
 
