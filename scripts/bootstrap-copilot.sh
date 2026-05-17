@@ -124,6 +124,7 @@ done
 echo ""
 echo "Updating .gitignore..."
 ensure_gitignore_line "# Managed by MyBro bootstrap"
+ensure_gitignore_line ".github/copilot-instructions.md"
 ensure_gitignore_line ".github/instructions/"
 ensure_gitignore_line ".github/prompts/"
 ensure_gitignore_line ".github/golden-prompts/"
