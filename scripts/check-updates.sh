@@ -97,23 +97,6 @@ git -C "${TMP_DIR}" sparse-checkout set \
   ".github/golden-prompts" \
   "docs"
 
-ensure_gitignore_line() {
-  local line="$1"
-  local gitignore_path="${TARGET_REPO}/.gitignore"
-
-  if [[ ! -f "${gitignore_path}" ]]; then
-    touch "${gitignore_path}"
-  fi
-
-  if grep -Fxq "${line}" "${gitignore_path}"; then
-    echo "  [skip]    .gitignore (${line})"
-    return
-  fi
-
-  printf '%s\n' "${line}" >> "${gitignore_path}"
-  echo "  [update]  .gitignore (${line})"
-}
-
 copy_file() {
   local src="$1"
   local dest="$2"
@@ -179,15 +162,7 @@ for rel in "${updates[@]}"; do
 done
 
 echo ""
-echo "Updating .gitignore..."
-ensure_gitignore_line "# Managed by MyBro bootstrap"
-ensure_gitignore_line ".github/instructions/"
-ensure_gitignore_line ".github/prompts/"
-ensure_gitignore_line ".github/golden-prompts/"
-ensure_gitignore_line "docs/"
-
-echo ""
 echo "Done. Review changes, then commit:"
 echo ""
-echo "  git add .github/copilot-instructions.md .github/instructions .github/prompts .github/golden-prompts docs .gitignore"
+echo "  git add .github/copilot-instructions.md .github/instructions .github/prompts .github/golden-prompts docs"
 echo "  git commit -m \"chore: update Copilot instructions from MyBro\""

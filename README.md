@@ -78,10 +78,6 @@ environments, and repository governance.
     The script resolves the latest published release automatically and falls back
     to `main` if no release exists yet.
 
-    It also appends ignore rules to `.gitignore` for the bootstrapped files and directories:
-    `.github/copilot-instructions.md`, `.github/instructions/`, `.github/prompts/`,
-    `.github/golden-prompts/`, and `docs/`.
-
 3. Verify installation:
 
     ```bash
