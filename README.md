@@ -68,9 +68,12 @@ environments, and repository governance.
 2. Download and run the bootstrap script:
 
     ```bash
+    curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/_lib.sh \
+      -o /tmp/_lib.sh
     curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh \
       -o /tmp/bootstrap-copilot.sh
     bash /tmp/bootstrap-copilot.sh
+    rm /tmp/_lib.sh
     rm /tmp/bootstrap-copilot.sh
     ```
 
@@ -100,10 +103,13 @@ If your target repository already uses pre-commit, run your usual checks after b
 To check and apply governance updates later in an already-bootstrapped repository:
 
 ```bash
+curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/_lib.sh \
+  -o /tmp/_lib.sh
 curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/check-updates.sh \
   -o /tmp/check-updates.sh
 bash /tmp/check-updates.sh --check
 bash /tmp/check-updates.sh --apply
+rm /tmp/_lib.sh
 rm /tmp/check-updates.sh
 ```
 

@@ -26,11 +26,6 @@
 
 set -euo pipefail
 
-# Source common functions and constants.
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=_lib.sh
-source "${SCRIPT_DIR}/_lib.sh"
-
 FORCE_OVERWRITE=0
 
 if [[ $# -gt 0 ]]; then
@@ -44,6 +39,22 @@ if [[ $# -gt 0 ]]; then
       ;;
   esac
 fi
+
+# Source common functions and constants.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LIB_PATH="${SCRIPT_DIR}/_lib.sh"
+LIB_URL="https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/_lib.sh"
+
+if [[ ! -f "${LIB_PATH}" ]]; then
+  echo "Downloading missing _lib.sh to ${LIB_PATH}..."
+  if ! curl -sSfL "${LIB_URL}" -o "${LIB_PATH}"; then
+    echo "Error: failed to download required dependency _lib.sh" >&2
+    exit 1
+  fi
+fi
+
+# shellcheck source=_lib.sh
+source "${LIB_PATH}"
 
 # ── Resolve ref and check repo ────────────────────────────────────────────────
 
@@ -94,7 +105,7 @@ fi
 for dir in "${MYBRO_MANAGED_DIRS[@]}"; do
   if [[ -d "${TMP_DIR}/${dir}" ]]; then
     while IFS= read -r -d '' src_file; do
-      rel="${src_file#\"${TMP_DIR}/\"}"
+      rel="${src_file#"${TMP_DIR}/"}"
       copy_file "${src_file}" "${TARGET_REPO}/${rel}" "${TARGET_REPO}"
     done < <(find "${TMP_DIR}/${dir}" -type f -print0)
   fi

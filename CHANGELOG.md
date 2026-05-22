@@ -7,6 +7,24 @@ Versioning for tagged releases.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-05-22
+
+### Changed
+
+- Updated README update procedure examples to include explicit `_lib.sh` download and
+  cleanup for standalone `/tmp` execution flow.
+
+### Fixed
+
+- `scripts/check-updates.sh` now auto-downloads `scripts/_lib.sh` when the script is
+  run standalone from `/tmp` and `_lib.sh` is missing.
+- `scripts/bootstrap-copilot.sh` now auto-downloads `scripts/_lib.sh` when the script
+  is run standalone from `/tmp` and `_lib.sh` is missing.
+- Fixed relative path extraction in `scripts/bootstrap-copilot.sh` when copying files,
+  preventing incorrect destination paths during bootstrap.
+
+## [0.3.0] - 2026-05-22
+
 ### Added
 
 - Shared `scripts/_lib.sh` library to reduce duplication between bootstrap and update scripts.
@@ -29,7 +47,8 @@ Versioning for tagged releases.
 - Enhanced `.gitignore` documentation in README Quick Start section.
 - Instruction file validator now also validates TEMPLATE file with relaxed rules.
 - Simplified API rate-limit fallback with explicit HTTP code detection.
-- Updated Roadmap in README: marked all 5 planned items as completed; outlined future enhancements.
+- Roadmap section in README updated: all 5 planned items completed; future enhancements listed.
+- Added explicit rule in `copilot-instructions.md` to keep documentation in sync with modified code.
 
 ### Fixed
 
