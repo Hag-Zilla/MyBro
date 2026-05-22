@@ -1,5 +1,5 @@
 ---
-applyTo: "src/**/config/**/*.py,src/**/*config*.py,src/**/*settings*.py"
+applyTo: "services/api/**/config/**/*.py,services/api/**/*config*.py,services/api/**/*settings*.py"
 ---
 
 ## Purpose
@@ -74,6 +74,6 @@ class Settings(BaseSettings):
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
-  """Build and cache application settings for dependency injection."""
-  return Settings()
+    """Build and cache application settings for dependency injection."""
+    return Settings()
 ```

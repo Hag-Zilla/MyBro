@@ -81,14 +81,8 @@ Before opening a PR, verify:
 
 ## Branch Strategy
 
-| Branch | Purpose |
-| --- | --- |
-| `main` | Production-stable. Protected. Merge via PR only. |
-| `develop` | Integration branch. All feature branches merge here first. |
-| `feature/<ticket>-<description>` | One branch per feature or fix. |
-
-- All PRs must have CI green before merge.
-- Squash merge into `develop`; merge commit into `main`.
+Branch naming, CI pipeline scope, and merge policies are defined in `./docs/STANDARDS.md`.
+Refer to that file for the authoritative branch strategy and commit conventions.
 
 ## Commit Message Convention
 

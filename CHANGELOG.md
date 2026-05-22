@@ -9,6 +9,37 @@ Versioning for tagged releases.
 
 ### Added
 
+- Shared `scripts/_lib.sh` library to reduce duplication between bootstrap and update scripts.
+- Comprehensive test suite for `validate_instruction_files.py` with pytest.
+- Lightweight shell script test suite (`tests/test_scripts.sh`) for bootstrap and update workflows.
+- `.editorconfig` file for consistent editor settings across the project.
+- Bash version validation (4+) in both bootstrap and update scripts.
+- Git working tree state check before applying updates in `check-updates.sh`.
+- Support for flexible YAML quoting in instruction file `applyTo` patterns (single, double, unquoted).
+- Improved GitHub API rate-limit detection with explicit 403 warnings.
+- `--diff` mode in `check-updates.sh` for previewing file-by-file diffs before applying updates.
+- `--backup` option in `check-updates.sh` to create `.bak` copies before overwriting files.
+- `--force` flag in `bootstrap-copilot.sh` for controlled file overwrite.
+- `docs/SCRIPT-INTEGRITY.md` documenting SHA-256 checksum and GPG signature verification.
+- `docs/RELEASE-CHECKLIST.md` with repeatable release process, CI workflows, and validation steps.
+
+### Changed
+
+- Refactored `bootstrap-copilot.sh` and `check-updates.sh` to source common functions from `_lib.sh`.
+- Enhanced `.gitignore` documentation in README Quick Start section.
+- Instruction file validator now also validates TEMPLATE file with relaxed rules.
+- Simplified API rate-limit fallback with explicit HTTP code detection.
+- Updated Roadmap in README: marked all 5 planned items as completed; outlined future enhancements.
+
+### Fixed
+
+- Improved fastapi-api.instructions structure to match TEMPLATE contract (Examples section).
+- Fixed copilot-instructions.md rule scope for README updates (now: public-facing structure only).
+
+## [0.1.0] - 2026-05-22
+
+### Added
+
 - Decisions-only `docs/STANDARDS.md` template with architecture, policy, and branch
   strategy guidance.
 - Expanded golden prompt coverage across data engineering, validation, EDA,
@@ -19,6 +50,7 @@ Versioning for tagged releases.
   is installed into target repositories.
 - `scripts/check-updates.sh` to check and apply governance updates in already-
   bootstrapped repositories.
+- Frugality-first and security-non-negotiable policies in Copilot instructions.
 
 ### Changed
 
@@ -47,6 +79,14 @@ Versioning for tagged releases.
   GitHub release exists. The GitHub API `grep` pipeline was exiting non-zero under
   `set -euo pipefail`, aborting the script before the fallback branch could be set.
   Fixed by appending `|| true` to the pipeline.
+- Corrected Python indentation in auth-security.instructions example (JWT decode).
+- Updated pyproject.toml license declaration to SPDX format (CC-BY-NC-4.0).
+- Added ruff rules B (bugbear) and S (security) to lint config.
+- Pinned ruff version in CI to v0.9.1 for reproducibility.
+
+### Docs
+
+- Documented git diff behavior and managed dir ignore strategy in README Quick Start.
 
 ### Security
 

@@ -13,27 +13,37 @@
 
 set -euo pipefail
 
-MYBRO_REPO="https://github.com/Hag-Zilla/MyBro.git"
+# Source common functions and constants.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=_lib.sh
+source "${SCRIPT_DIR}/_lib.sh"
+
 MODE="check"
+BACKUP=0
 
 usage() {
   cat <<'EOF'
-Usage: check-updates.sh [--check|--apply]
+Usage: check-updates.sh [--check|--diff|--apply [--backup]]
 
-  --check   Show which managed files would be updated (default)
-  --apply   Copy updates into the current repository
+  --check    Show which managed files would be updated (default)
+  --diff     Show file-by-file diffs for all pending updates
+  --apply    Copy updates into the current repository
+  --backup   (with --apply) Write a .bak copy next to each replaced file
 EOF
 }
 
-if [[ $# -gt 1 ]]; then
+if [[ $# -gt 2 ]]; then
   usage >&2
   exit 2
 fi
 
-if [[ $# -eq 1 ]]; then
+if [[ $# -ge 1 ]]; then
   case "$1" in
     --check)
       MODE="check"
+      ;;
+    --diff)
+      MODE="diff"
       ;;
     --apply)
       MODE="apply"
@@ -49,17 +59,26 @@ if [[ $# -eq 1 ]]; then
   esac
 fi
 
-# Resolve the latest release tag from the GitHub API; fall back to main.
-_latest_tag=$(curl -sSfL "https://api.github.com/repos/Hag-Zilla/MyBro/releases/latest" \
-  2>/dev/null | grep '"tag_name"' | cut -d'"' -f4 || true)
-
-if [[ -n "${_latest_tag}" ]]; then
-  MYBRO_BRANCH="${_latest_tag}"
-  echo "Using latest release: ${MYBRO_BRANCH}"
-else
-  MYBRO_BRANCH="main"
-  echo "No release found - using branch: ${MYBRO_BRANCH}"
+if [[ $# -eq 2 ]]; then
+  case "$2" in
+    --backup)
+      if [[ "${MODE}" != "apply" ]]; then
+        echo "Error: --backup is only valid with --apply" >&2
+        exit 2
+      fi
+      BACKUP=1
+      ;;
+    *)
+      usage >&2
+      exit 2
+      ;;
+  esac
 fi
+
+# ── Resolve ref and check repo ────────────────────────────────────────────────
+
+MYBRO_BRANCH=$(get_mybro_ref)
+echo "Using MyBro: ${MYBRO_BRANCH}"
 
 TARGET_REPO="${PWD}"
 
@@ -96,31 +115,6 @@ git -C "${TMP_DIR}" sparse-checkout set \
   ".github/prompts" \
   ".github/golden-prompts" \
   "docs"
-
-ensure_gitignore_line() {
-  local line="$1"
-  local gitignore_path="${TARGET_REPO}/.gitignore"
-
-  if [[ ! -f "${gitignore_path}" ]]; then
-    touch "${gitignore_path}"
-  fi
-
-  if grep -Fxq "${line}" "${gitignore_path}"; then
-    echo "  [skip]    .gitignore (${line})"
-    return
-  fi
-
-  printf '%s\n' "${line}" >> "${gitignore_path}"
-  echo "  [update]  .gitignore (${line})"
-}
-
-copy_file() {
-  local src="$1"
-  local dest="$2"
-
-  mkdir -p "$(dirname "${dest}")"
-  cp "${src}" "${dest}"
-}
 
 updates=()
 
@@ -167,27 +161,62 @@ done
 
 if [[ "${MODE}" == "check" ]]; then
   echo ""
-  echo "Run with '--apply' to copy these updates into the current repository."
+  echo "Run with '--diff' to preview changes or '--apply' to apply them."
   exit 0
 fi
 
+if [[ "${MODE}" == "diff" ]]; then
+  echo ""
+  echo "Showing diffs for pending updates:"
+  for rel in "${updates[@]}"; do
+    echo ""
+    echo "── ${rel} ──"
+    if [[ -f "${TARGET_REPO}/${rel}" ]]; then
+      diff --unified=3 "${TARGET_REPO}/${rel}" "${TMP_DIR}/${rel}" || true
+    else
+      echo "  (new file)"
+    fi
+  done
+  echo ""
+  echo "Run with '--apply' to apply these updates."
+  exit 0
+fi
+
+# Before applying, check if any managed file has uncommitted changes.
 echo ""
+echo "Checking git working tree state..."
+dirty_files=()
+for dir in ".github/instructions" ".github/prompts" ".github/golden-prompts" "docs"; do
+  if [[ -d "${dir}" ]]; then
+    while IFS= read -r file; do
+      dirty_files+=("${file}")
+    done < <(git diff --name-only -- "${dir}" 2>/dev/null || true)
+  fi
+done
+
+if [[ ${#dirty_files[@]} -gt 0 ]]; then
+  echo "Error: The following managed files have uncommitted changes:" >&2
+  for file in "${dirty_files[@]}"; do
+    echo "  ${file}" >&2
+  done
+  echo "" >&2
+  echo "Please commit or stash these changes before applying updates." >&2
+  exit 1
+fi
+
 echo "Applying updates..."
 for rel in "${updates[@]}"; do
-  copy_file "${TMP_DIR}/${rel}" "${TARGET_REPO}/${rel}"
+  dest="${TARGET_REPO}/${rel}"
+  if [[ "${BACKUP}" -eq 1 && -f "${dest}" ]]; then
+    cp "${dest}" "${dest}.bak"
+    echo "  [backup]  ${rel}.bak"
+  fi
+  copy_file "${TMP_DIR}/${rel}" "${dest}" "${TARGET_REPO}"
   echo "  [update]  ${rel}"
 done
 
 echo ""
-echo "Updating .gitignore..."
-ensure_gitignore_line "# Managed by MyBro bootstrap"
-ensure_gitignore_line ".github/instructions/"
-ensure_gitignore_line ".github/prompts/"
-ensure_gitignore_line ".github/golden-prompts/"
-ensure_gitignore_line "docs/"
-
-echo ""
 echo "Done. Review changes, then commit:"
 echo ""
-echo "  git add .github/copilot-instructions.md .github/instructions .github/prompts .github/golden-prompts docs .gitignore"
+echo "  git add .github/copilot-instructions.md .github/instructions .github/prompts .github/golden-prompts docs"
 echo "  git commit -m \"chore: update Copilot instructions from MyBro\""

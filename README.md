@@ -27,8 +27,7 @@ standards across repositories.
 7. [Changelog](#changelog)
 8. [Roadmap](#roadmap)
 9. [Contributing](#contributing)
-10. [Support](#-support)
-11. [License](#license)
+10. [License](#license)
 
 ## About
 
@@ -78,10 +77,6 @@ environments, and repository governance.
     The script resolves the latest published release automatically and falls back
     to `main` if no release exists yet.
 
-    It also appends ignore rules to `.gitignore` for the bootstrapped directories:
-    `.github/instructions/`, `.github/prompts/` and `.github/golden-prompts/`, and
-    `docs/`.
-
 3. Verify installation:
 
     ```bash
@@ -91,6 +86,8 @@ environments, and repository governance.
     test -d .github/golden-prompts
     test -f docs/STANDARDS.md
     ```
+
+    **Note on `.gitignore` modification**: The bootstrap script appends managed directories (`.github/instructions/`, `.github/prompts/`, `.github/golden-prompts/`, `docs/`) to your `.gitignore` to signal that these are governance imports from MyBro. To track changes in these directories as part of your repository (recommended: do this), explicitly add them via `git add -f .github/instructions` etc. — the `-f` flag overrides the ignore pattern.
 
 4. Adapt the target repository before relying on Copilot output:
 
@@ -207,7 +204,6 @@ MyBro/
 ├── CONTRIBUTING.md
 ├── README.md
 ├── LICENSE
-├── followup.txt
 ├── .pre-commit-config.yaml
 ├── pyproject.toml
 ├── uv.lock
@@ -250,6 +246,12 @@ Implementation:
 
 Release notes and notable governance changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
+## Roadmap
+
+All planned improvements are complete. Recent delivery includes dry-run previews, safe
+update workflows, comprehensive shell and Python tests, script integrity verification,
+and a repeatable release process documented in `docs/RELEASE-CHECKLIST.md`.
+
 ## Contributing
 
 Contributions are welcome.
@@ -258,27 +260,6 @@ Operational setup, validation commands, checklists, and authoring conventions ar
 documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 Normative branch strategy and policy decisions are defined in
 [docs/STANDARDS.md](docs/STANDARDS.md).
-
-## Roadmap
-
-Planned improvements for upcoming releases:
-
-- **Detailed dry-run for update workflow**: Add a preview mode with file-by-file diffs
-  before applying changes in `scripts/check-updates.sh`.
-- **Safe update policy**: Define overwrite rules for local customizations and add an
-  explicit backup/restore option.
-- **Automated shell script tests**: Add CI tests covering success, idempotency, and
-  error paths for `scripts/bootstrap-copilot.sh` and `scripts/check-updates.sh`.
-- **Remote script integrity checks**: Document and support optional checksum/signature
-  validation for downloaded bootstrap/update scripts.
-- **Release workflow hardening**: Add a repeatable release checklist and lightweight
-  automation for changelog-to-release-note generation.
-
-## 💬 Support
-
----
-
-Maintained by [Hag-Zilla](https://github.com/Hag-Zilla)
 
 ## License
 

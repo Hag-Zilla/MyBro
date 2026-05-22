@@ -9,6 +9,7 @@ on:
     branches:
       - main
       - develop
+  workflow_dispatch:
 
 jobs:
   validate:
@@ -37,7 +38,7 @@ jobs:
 
       - name: Python lint and format check
         run: |
-          pip install ruff
+          pip install "ruff==0.9.1"
           ruff check .
           ruff format --check .
 
