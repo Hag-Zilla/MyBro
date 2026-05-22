@@ -87,6 +87,8 @@ environments, and repository governance.
     test -f docs/STANDARDS.md
     ```
 
+    **Note on `.gitignore` modification**: The bootstrap script appends managed directories (`.github/instructions/`, `.github/prompts/`, `.github/golden-prompts/`, `docs/`) to your `.gitignore` to signal that these are governance imports from MyBro. To track changes in these directories as part of your repository (recommended: do this), explicitly add them via `git add -f .github/instructions` etc. — the `-f` flag overrides the ignore pattern.
+
 4. Adapt the target repository before relying on Copilot output:
 
 - review `.github/copilot-instructions.md`

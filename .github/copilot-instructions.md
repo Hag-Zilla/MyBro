@@ -60,8 +60,9 @@ quality, and prompt governance.
   `APPROVE-INSTRUCTIONS` before any instruction/prompt file change is applied.
 - Always ask clarifying questions before proceeding when a request is ambiguous,
   incomplete, or could be interpreted in multiple ways.
-- When any file in the repository is created, moved, renamed, or deleted, update
-  `README.md` to reflect the change before considering the task complete.
+- When public-facing structure changes (top-level dirs, public entry points, interfaces),
+  update `README.md` to reflect the change before considering the task complete.
+  Internal renames and refactors do not require README updates.
 - When proposing solutions, reference industry best practices and state-of-the-art
   approaches; explain trade-offs and justify recommendations.
 - In target repositories, if `./docs/STANDARDS.md` exists, treat it as a required source

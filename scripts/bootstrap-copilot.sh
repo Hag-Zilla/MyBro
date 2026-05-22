@@ -5,12 +5,15 @@
 #
 #   curl -sSfL https://raw.githubusercontent.com/Hag-Zilla/MyBro/main/scripts/bootstrap-copilot.sh \
 #     -o /tmp/bootstrap-copilot.sh
-#   bash /tmp/bootstrap-copilot.sh
+#   bash /tmp/bootstrap-copilot.sh [--force]
 #   rm /tmp/bootstrap-copilot.sh
 #
 #   — or, if you have the script locally —
 #
-#   bash /path/to/MyBro/scripts/bootstrap-copilot.sh
+#   bash /path/to/MyBro/scripts/bootstrap-copilot.sh [--force]
+#
+# Options:
+#   --force    Overwrite existing files without prompting.
 #
 # What is fetched from Hag-Zilla/MyBro (main branch):
 #   .github/copilot-instructions.md   — global Copilot behaviour rules
@@ -23,21 +26,29 @@
 
 set -euo pipefail
 
-MYBRO_REPO="https://github.com/Hag-Zilla/MyBro.git"
+# Source common functions and constants.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=_lib.sh
+source "${SCRIPT_DIR}/_lib.sh"
 
-# Resolve the latest release tag from the GitHub API; fall back to main.
-_latest_tag=$(curl -sSfL "https://api.github.com/repos/Hag-Zilla/MyBro/releases/latest" \
-  2>/dev/null | grep '"tag_name"' | cut -d'"' -f4 || true)
+FORCE_OVERWRITE=0
 
-if [[ -n "${_latest_tag}" ]]; then
-  MYBRO_BRANCH="${_latest_tag}"
-  echo "Using latest release: ${MYBRO_BRANCH}"
-else
-  MYBRO_BRANCH="main"
-  echo "No release found — using branch: ${MYBRO_BRANCH}"
+if [[ $# -gt 0 ]]; then
+  case "$1" in
+    --force)
+      FORCE_OVERWRITE=1
+      ;;
+    *)
+      echo "Usage: bootstrap-copilot.sh [--force]" >&2
+      exit 1
+      ;;
+  esac
 fi
 
-# ── Checks ────────────────────────────────────────────────────────────────────
+# ── Resolve ref and check repo ────────────────────────────────────────────────
+
+MYBRO_BRANCH=$(get_mybro_ref)
+echo "Using MyBro: ${MYBRO_BRANCH}"
 
 TARGET_REPO="${PWD}"
 
@@ -73,33 +84,18 @@ git -C "${TMP_DIR}" sparse-checkout set \
 
 # ── Copy into current repo ────────────────────────────────────────────────────
 
-copy_file() {
-  local src="$1"
-  local dest="$2"
-  mkdir -p "$(dirname "${dest}")"
-  if [[ -f "${dest}" ]]; then
-    if diff -q "${src}" "${dest}" > /dev/null 2>&1; then
-      echo "  [skip]    ${dest#"${TARGET_REPO}/"} (unchanged)"
-      return
-    fi
-    echo "  [update]  ${dest#"${TARGET_REPO}/"}"
-  else
-    echo "  [create]  ${dest#"${TARGET_REPO}/"}"
-  fi
-  cp "${src}" "${dest}"
-}
-
 if [[ -f "${TMP_DIR}/.github/copilot-instructions.md" ]]; then
   copy_file \
     "${TMP_DIR}/.github/copilot-instructions.md" \
-    "${TARGET_REPO}/.github/copilot-instructions.md"
+    "${TARGET_REPO}/.github/copilot-instructions.md" \
+    "${TARGET_REPO}"
 fi
 
-for dir in ".github/instructions" ".github/prompts" ".github/golden-prompts" "docs"; do
+for dir in "${MYBRO_MANAGED_DIRS[@]}"; do
   if [[ -d "${TMP_DIR}/${dir}" ]]; then
     while IFS= read -r -d '' src_file; do
       rel="${src_file#\"${TMP_DIR}/\"}"
-      copy_file "${src_file}" "${TARGET_REPO}/${rel}"
+      copy_file "${src_file}" "${TARGET_REPO}/${rel}" "${TARGET_REPO}"
     done < <(find "${TMP_DIR}/${dir}" -type f -print0)
   fi
 done

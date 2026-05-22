@@ -13,7 +13,11 @@
 
 set -euo pipefail
 
-MYBRO_REPO="https://github.com/Hag-Zilla/MyBro.git"
+# Source common functions and constants.
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=_lib.sh
+source "${SCRIPT_DIR}/_lib.sh"
+
 MODE="check"
 
 usage() {
@@ -49,17 +53,10 @@ if [[ $# -eq 1 ]]; then
   esac
 fi
 
-# Resolve the latest release tag from the GitHub API; fall back to main.
-_latest_tag=$(curl -sSfL "https://api.github.com/repos/Hag-Zilla/MyBro/releases/latest" \
-  2>/dev/null | grep '"tag_name"' | cut -d'"' -f4 || true)
+# ── Resolve ref and check repo ────────────────────────────────────────────────
 
-if [[ -n "${_latest_tag}" ]]; then
-  MYBRO_BRANCH="${_latest_tag}"
-  echo "Using latest release: ${MYBRO_BRANCH}"
-else
-  MYBRO_BRANCH="main"
-  echo "No release found - using branch: ${MYBRO_BRANCH}"
-fi
+MYBRO_BRANCH=$(get_mybro_ref)
+echo "Using MyBro: ${MYBRO_BRANCH}"
 
 TARGET_REPO="${PWD}"
 
@@ -96,14 +93,6 @@ git -C "${TMP_DIR}" sparse-checkout set \
   ".github/prompts" \
   ".github/golden-prompts" \
   "docs"
-
-copy_file() {
-  local src="$1"
-  local dest="$2"
-
-  mkdir -p "$(dirname "${dest}")"
-  cp "${src}" "${dest}"
-}
 
 updates=()
 
@@ -154,10 +143,31 @@ if [[ "${MODE}" == "check" ]]; then
   exit 0
 fi
 
+# Before applying, check if any managed file has uncommitted changes.
 echo ""
+echo "Checking git working tree state..."
+dirty_files=()
+for dir in ".github/instructions" ".github/prompts" ".github/golden-prompts" "docs"; do
+  if [[ -d "${dir}" ]]; then
+    while IFS= read -r file; do
+      dirty_files+=("${file}")
+    done < <(git diff --name-only -- "${dir}" 2>/dev/null || true)
+  fi
+done
+
+if [[ ${#dirty_files[@]} -gt 0 ]]; then
+  echo "Error: The following managed files have uncommitted changes:" >&2
+  for file in "${dirty_files[@]}"; do
+    echo "  ${file}" >&2
+  done
+  echo "" >&2
+  echo "Please commit or stash these changes before applying updates." >&2
+  exit 1
+fi
+
 echo "Applying updates..."
 for rel in "${updates[@]}"; do
-  copy_file "${TMP_DIR}/${rel}" "${TARGET_REPO}/${rel}"
+  copy_file "${TMP_DIR}/${rel}" "${TARGET_REPO}/${rel}" "${TARGET_REPO}"
   echo "  [update]  ${rel}"
 done
 
