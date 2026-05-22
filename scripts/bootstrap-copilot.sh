@@ -98,8 +98,8 @@ fi
 for dir in ".github/instructions" ".github/prompts" ".github/golden-prompts" "docs"; do
   if [[ -d "${TMP_DIR}/${dir}" ]]; then
     while IFS= read -r -d '' src_file; do
-      local_rel="${src_file#"${TMP_DIR}/"}"
-      copy_file "${src_file}" "${TARGET_REPO}/${local_rel}"
+      rel="${src_file#\"${TMP_DIR}/\"}"
+      copy_file "${src_file}" "${TARGET_REPO}/${rel}"
     done < <(find "${TMP_DIR}/${dir}" -type f -print0)
   fi
 done

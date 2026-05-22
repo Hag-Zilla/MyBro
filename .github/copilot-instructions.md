@@ -1,4 +1,7 @@
-## GitHub Copilot Custom Instructions — Français / English
+# GitHub Copilot Custom Instructions — MyBro
+
+**Interaction language**: English — all Copilot responses and comments directed at the
+user must be in English, unless the user explicitly switches to another language.
 
 **Purpose**: Provide suggestions consistent with repository conventions, accelerate code
 writing, and assist contributors on Python, MLOps, deployment, and observability.

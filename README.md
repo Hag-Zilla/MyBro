@@ -27,8 +27,7 @@ standards across repositories.
 7. [Changelog](#changelog)
 8. [Roadmap](#roadmap)
 9. [Contributing](#contributing)
-10. [Support](#-support)
-11. [License](#license)
+10. [License](#license)
 
 ## About
 
@@ -203,7 +202,6 @@ MyBro/
 ├── CONTRIBUTING.md
 ├── README.md
 ├── LICENSE
-├── followup.txt
 ├── .pre-commit-config.yaml
 ├── pyproject.toml
 ├── uv.lock
@@ -269,12 +267,6 @@ Planned improvements for upcoming releases:
   validation for downloaded bootstrap/update scripts.
 - **Release workflow hardening**: Add a repeatable release checklist and lightweight
   automation for changelog-to-release-note generation.
-
-## 💬 Support
-
----
-
-Maintained by [Hag-Zilla](https://github.com/Hag-Zilla)
 
 ## License
 
