@@ -19,25 +19,31 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/_lib.sh"
 
 MODE="check"
+BACKUP=0
 
 usage() {
   cat <<'EOF'
-Usage: check-updates.sh [--check|--apply]
+Usage: check-updates.sh [--check|--diff|--apply [--backup]]
 
-  --check   Show which managed files would be updated (default)
-  --apply   Copy updates into the current repository
+  --check    Show which managed files would be updated (default)
+  --diff     Show file-by-file diffs for all pending updates
+  --apply    Copy updates into the current repository
+  --backup   (with --apply) Write a .bak copy next to each replaced file
 EOF
 }
 
-if [[ $# -gt 1 ]]; then
+if [[ $# -gt 2 ]]; then
   usage >&2
   exit 2
 fi
 
-if [[ $# -eq 1 ]]; then
+if [[ $# -ge 1 ]]; then
   case "$1" in
     --check)
       MODE="check"
+      ;;
+    --diff)
+      MODE="diff"
       ;;
     --apply)
       MODE="apply"
@@ -45,6 +51,22 @@ if [[ $# -eq 1 ]]; then
     -h|--help)
       usage
       exit 0
+      ;;
+    *)
+      usage >&2
+      exit 2
+      ;;
+  esac
+fi
+
+if [[ $# -eq 2 ]]; then
+  case "$2" in
+    --backup)
+      if [[ "${MODE}" != "apply" ]]; then
+        echo "Error: --backup is only valid with --apply" >&2
+        exit 2
+      fi
+      BACKUP=1
       ;;
     *)
       usage >&2
@@ -139,7 +161,24 @@ done
 
 if [[ "${MODE}" == "check" ]]; then
   echo ""
-  echo "Run with '--apply' to copy these updates into the current repository."
+  echo "Run with '--diff' to preview changes or '--apply' to apply them."
+  exit 0
+fi
+
+if [[ "${MODE}" == "diff" ]]; then
+  echo ""
+  echo "Showing diffs for pending updates:"
+  for rel in "${updates[@]}"; do
+    echo ""
+    echo "── ${rel} ──"
+    if [[ -f "${TARGET_REPO}/${rel}" ]]; then
+      diff --unified=3 "${TARGET_REPO}/${rel}" "${TMP_DIR}/${rel}" || true
+    else
+      echo "  (new file)"
+    fi
+  done
+  echo ""
+  echo "Run with '--apply' to apply these updates."
   exit 0
 fi
 
@@ -167,7 +206,12 @@ fi
 
 echo "Applying updates..."
 for rel in "${updates[@]}"; do
-  copy_file "${TMP_DIR}/${rel}" "${TARGET_REPO}/${rel}" "${TARGET_REPO}"
+  dest="${TARGET_REPO}/${rel}"
+  if [[ "${BACKUP}" -eq 1 && -f "${dest}" ]]; then
+    cp "${dest}" "${dest}.bak"
+    echo "  [backup]  ${rel}.bak"
+  fi
+  copy_file "${TMP_DIR}/${rel}" "${dest}" "${TARGET_REPO}"
   echo "  [update]  ${rel}"
 done
 

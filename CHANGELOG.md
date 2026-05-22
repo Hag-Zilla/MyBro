@@ -11,11 +11,17 @@ Versioning for tagged releases.
 
 - Shared `scripts/_lib.sh` library to reduce duplication between bootstrap and update scripts.
 - Comprehensive test suite for `validate_instruction_files.py` with pytest.
+- Lightweight shell script test suite (`tests/test_scripts.sh`) for bootstrap and update workflows.
 - `.editorconfig` file for consistent editor settings across the project.
 - Bash version validation (4+) in both bootstrap and update scripts.
 - Git working tree state check before applying updates in `check-updates.sh`.
 - Support for flexible YAML quoting in instruction file `applyTo` patterns (single, double, unquoted).
 - Improved GitHub API rate-limit detection with explicit 403 warnings.
+- `--diff` mode in `check-updates.sh` for previewing file-by-file diffs before applying updates.
+- `--backup` option in `check-updates.sh` to create `.bak` copies before overwriting files.
+- `--force` flag in `bootstrap-copilot.sh` for controlled file overwrite.
+- `docs/SCRIPT-INTEGRITY.md` documenting SHA-256 checksum and GPG signature verification.
+- `docs/RELEASE-CHECKLIST.md` with repeatable release process, CI workflows, and validation steps.
 
 ### Changed
 
@@ -23,6 +29,7 @@ Versioning for tagged releases.
 - Enhanced `.gitignore` documentation in README Quick Start section.
 - Instruction file validator now also validates TEMPLATE file with relaxed rules.
 - Simplified API rate-limit fallback with explicit HTTP code detection.
+- Updated Roadmap in README: marked all 5 planned items as completed; outlined future enhancements.
 
 ### Fixed
 

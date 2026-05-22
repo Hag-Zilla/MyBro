@@ -246,6 +246,12 @@ Implementation:
 
 Release notes and notable governance changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
+## Roadmap
+
+All planned improvements are complete. Recent delivery includes dry-run previews, safe
+update workflows, comprehensive shell and Python tests, script integrity verification,
+and a repeatable release process documented in `docs/RELEASE-CHECKLIST.md`.
+
 ## Contributing
 
 Contributions are welcome.
@@ -254,21 +260,6 @@ Operational setup, validation commands, checklists, and authoring conventions ar
 documented in [CONTRIBUTING.md](CONTRIBUTING.md).
 Normative branch strategy and policy decisions are defined in
 [docs/STANDARDS.md](docs/STANDARDS.md).
-
-## Roadmap
-
-Planned improvements for upcoming releases:
-
-- **Detailed dry-run for update workflow**: Add a preview mode with file-by-file diffs
-  before applying changes in `scripts/check-updates.sh`.
-- **Safe update policy**: Define overwrite rules for local customizations and add an
-  explicit backup/restore option.
-- **Automated shell script tests**: Add CI tests covering success, idempotency, and
-  error paths for `scripts/bootstrap-copilot.sh` and `scripts/check-updates.sh`.
-- **Remote script integrity checks**: Document and support optional checksum/signature
-  validation for downloaded bootstrap/update scripts.
-- **Release workflow hardening**: Add a repeatable release checklist and lightweight
-  automation for changelog-to-release-note generation.
 
 ## License
 
