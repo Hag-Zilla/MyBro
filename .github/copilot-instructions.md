@@ -63,6 +63,10 @@ quality, and prompt governance.
 - When public-facing structure changes (top-level dirs, public entry points, interfaces),
   update `README.md` to reflect the change before considering the task complete.
   Internal renames and refactors do not require README updates.
+- When modifying existing code, update any associated documentation in the same change:
+  docstrings for modified functions/classes, module-level docstrings if the public
+  interface changes, and inline comments that describe the changed logic. Never leave
+  documentation that contradicts the implementation.
 - When proposing solutions, reference industry best practices and state-of-the-art
   approaches; explain trade-offs and justify recommendations.
 - In target repositories, if `./docs/STANDARDS.md` exists, treat it as a required source
