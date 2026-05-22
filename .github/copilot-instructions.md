@@ -63,6 +63,12 @@ quality, and prompt governance.
   approaches; explain trade-offs and justify recommendations.
 - In target repositories, if `./docs/STANDARDS.md` exists, treat it as a required source
   of truth for development standards and align all proposals and generated code with it.
+- Frugality-first policy: generate the smallest viable change that satisfies the request.
+  Avoid speculative abstractions, premature optimization, and unnecessary dependencies.
+- Improvement suggestions are welcome but must be clearly optional and separated from
+  the required minimal implementation.
+- Security is non-negotiable: never trade safety controls for speed or brevity, and
+  reject shortcuts that weaken authentication, authorization, data protection, or auditability.
 
 ### Repository Standards Integration
 
@@ -92,6 +98,8 @@ quality, and prompt governance.
 - For commands and instructions, use code blocks with the correct language (bash,
   Dockerfile, yaml).
 - Never include secrets or sensitive values in plain text.
+- For code generation, implement only what is strictly necessary first; propose
+  enhancements as optional follow-ups.
 
 ## General Preferences
 
@@ -106,6 +114,8 @@ quality, and prompt governance.
   production.
 - Security: Never generate or propose inserting secrets (API keys, passwords). Use
   environment variables and vault solutions.
+- Security hard constraint: minimal code must still enforce required validation,
+  least privilege, and safe defaults.
 
 ## Recommended Tools
 
